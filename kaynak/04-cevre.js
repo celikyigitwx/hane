@@ -5,17 +5,17 @@ for(const o of dl)if(o.k==='kapi')o.o==='h'?yer(o.a,o.p,o.w,o.q-o.p,M.mese,1):ye
 kutu(-1.07,-.4,-.27,11.16,.33,8.96,M.koyu,1.8);kutu(10.09,-.4,3.73,4.02,.33,4.96,M.koyu,1.8);const[vx,vz,vw,vd]=EV.ver;
 for(let i=0;i<6;i++)for(let k=0;k<2;k++)yum(vx+i*vw/6+.004,-.09,vz+k*vd/2+.004,vw/6-.008,.06,vd/2-.008,M.tas,.006);kutu(vx+.1,-.4,vz,vw-.2,.31,vd-.1,M.koyu,1);yum(vx+1,-.4,vz+vd-.02,1.4,.15,.4,M.tas,.008);
 for(let i=0;i<5;i++)yum(vx+1.2,-.4,vz+vd+.62+i*.85,1,.035,.6,M.tas,.01);
-for(const[x,w,y0]of[[vx,.985,-.03],[6.015,vx+vw-6.015,-.03],[4.985,1.03,KP+.02]])kutu(x,y0,vz+.035,w,H+.04-y0,.03,M.giris,1.1,true);
+for(const[x,w,y0]of[[vx,5-vx,-.03],[6,vx+vw-6,-.03],[5,1,KP]])kutu(x,y0,vz+.035,w,H+.04-y0,.03,M.giris,1.1,true);
 yum(4.55,H-.02,vz+.03,2.5,.07,1.05,M.koyu,.006);canli(kutu(4.7,H-.026,vz+.9,2.2,.008,.02,M.led,1)).castShadow=false;
 // teras, havuz, sezlong
 {const T0=-.09,pl=(x,z,w,d)=>{const a=Math.max(1,Math.round(w/1.2)),b=Math.max(1,Math.round(d/1.2));for(let i=0;i<a;i++)for(let k=0;k<b;k++)yum(x+i*w/a+.004,T0,z+k*d/b+.004,w/a-.008,.06,d/b-.008,M.tas,.005);kutu(x+.08,-.4,z+.08,w-.16,.31,d-.16,M.koyu,1)};
  pl(-1.14,8.76,5.12,1.05);pl(-1.14,9.81,.6,2.75);pl(3.7,10.54,.6,2.02);pl(3.7,9.81,.29,.73);pl(-.54,11.96,4.24,.6);
  kutu(-.54,-.5,9.81,4.24,.02,2.15,M.koyu,1);const s=canli(kutu(-.54,-.2,9.81,4.24,.07,2.15,M.su,1));s.castShadow=false;
- for(const x of[.05,1.55]){const g=grup(x+.33,9.28,PI/2);yum(-.75,.16,-.3,1.7,.05,.6,M.koyu,.01,g);for(const a of[-.6,.75])kutu(a,-.03,-.27,.04,.19,.54,M.koyu,1,false,g);minder(.35,.25,0,1.15,.1,.58,M.bej,{n:6,b:.1},g);const m=minder(-.47,.4,0,.62,.1,.58,M.bej,{n:6,b:.1},g);m.rotation.z=-.62}
+ for(const x of[-.1,2.05]){const g=grup(x,9.3);yum(-.75,.16,-.3,1.7,.05,.6,M.koyu,.01,g);for(const a of[-.6,.75])kutu(a,-.03,-.27,.04,.19,.54,M.koyu,1,false,g);minder(.35,.25,0,1.15,.1,.58,M.bej,{n:6,b:.1},g);const m=minder(-.47,.4,0,.62,.1,.58,M.bej,{n:6,b:.1},g);m.rotation.z=-.62}
  for(const[x,z,w,dd]of[[-1.06,-.42,11.16,.02],[-1.06,8.77,5,.02]])canli(kutu(x,-.12,z,w,.02,dd,M.led,1)).castShadow=false;canli(kutu(10.15,-.12,-.26,.02,.02,3.9,M.led,1)).castShadow=false;canli(kutu(14.17,-.12,3.7,.02,.02,5,M.led,1)).castShadow=false}
 // park alani: beton plakalar, serit cizgileri, gece yanan kenar cizgisi
 {const[px,pz,pw,pd]=EV.park;for(let i=0;i<3;i++)for(let k=0;k<3;k++)yum(px+i*pw/3+.006,-.1,pz+k*pd/3+.006,pw/3-.012,.06,pd/3-.012,M.beton,.005);kutu(px+.06,-.4,pz,pw-.12,.31,pd-.06,M.koyu,1);for(const x of[10.62,13.6])canli(kutu(x,-.04,pz+.35,.07,.004,pd-.7,M.cizgi,1)).castShadow=false;kutu(px+1.2,-.398,pz+pd,3.9,.03,7,M.tas,1);for(const x of[px-.012,px+pw-.008])canli(kutu(x,-.075,pz+.05,.02,.02,pd-.1,M.led,1)).castShadow=false;for(const x of[11.35,12.35])yum(x,-.04,9.12,.55,.09,.13,M.koyu,.02)} // evdeki tek cita: giris
-const TAVLED=[[.4,1.1,3.8],[6.4,.95,2.6],[.2,5.5,3.2],[4.9,5.3,.9],[7.4,7.2,1.6],[7,5.4,2.4],[10.8,5.6,2.4]];for(const[x,z,w]of TAVLED){canli(kutu(x,H-.02,z,w,.018,.05,M.koyu,1,false,tavanG));canli(kutu(x+.02,H-.024,z+.012,w-.04,.006,.026,M.led,1,false,tavanG)).castShadow=false}
+const TAVLED=[[.4,1.1,3.8],[6.4,.95,2.6],[.2,5.5,3.2],[4.9,5.3,.9],[7.2,7.225,.7],[8.5,7.225,.7],[7,5.395,1],[8.6,5.395,1],[10.8,5.6,2.4]];for(const[x,z,w]of TAVLED){canli(kutu(x,H-.02,z,w,.018,.05,M.koyu,1,false,tavanG));canli(kutu(x+.02,H-.024,z+.012,w-.04,.006,.026,M.led,1,false,tavanG)).castShadow=false}
 let cimM;const toprakM=duz('#1a241e',{roughness:1}),toprak=canli(ekle(new T.CircleGeometry(180,64),toprakM,5,-.4,4.3));toprak.rotation.x=-PI/2;toprak.castShadow=false;
 {const g=new T.PlaneGeometry(11.22,9.02);g.rotateX(PI/2);const u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getY(i)*6,u.getX(i)*6);M.tavan.shadowSide=T.DoubleSide;const t=canli(ekle(g,M.tavan,4.51,H-.002,4.21,tavanG));t.receiveShadow=true;canli(kutu(-1.1,H+.045,-.3,11.22,.08,9.02,M.koyu,1,false,tavanG));{const g=new T.PlaneGeometry(4.02,5.02);g.rotateX(PI/2);const t=canli(ekle(g,M.tavan,12.13,H-.002,6.21,tavanG));t.receiveShadow=true}canli(kutu(10.12,H+.045,3.7,4.02,.08,5.02,M.koyu,1,false,tavanG)); // cati levhasi: duvar ustunden isik sizmasin
 }

@@ -22,7 +22,7 @@ for(const o of dl){if(o.k==='bos')continue;const e=o.o,a=o.a,b=o.a+o.w,ust=o.b+o
  if(o.pen){const n=o.p<0?o.p+.09:o.q-.09,F=(u0,u1,y0,y1,k=.035)=>K(e,u0,u1,y0,y1,n-k,n+k,M.koyu,1),c0=.045;F(a,b,o.b,o.b+c0);F(a,b,ust-c0,ust);F(a,a+c0,o.b,ust);F(b-c0,b,o.b,ust);{const n_=Math.round(o.w/1.25);for(let i=1;i<n_;i++){const q=a+o.w*i/n_;F(q-.018,q+.018,o.b,ust)}}
   const sol=o.p<0;K(e,a+.002,b-.002,o.b,o.b+.022,sol?n+.03:o.p-.03,sol?o.q+.03:n-.03,M.mese,1);
   const c=K(e,a+.04,b-.04,o.b+.04,ust-.04,n-.004,n+.004,M.cam);canli(c).castShadow=false}
- else{for(const[u0,u1,y0,y1]of[[a,a+.018,0,ust],[b-.018,b,0,ust],[a,b,ust-.018,ust]])K(e,u0,u1,y0,y1,k0-.01,k1+.01,dis?M.koyu:M.mese,1,true);
+ else{for(const[u0,u1,y0,y1]of[[a,a+.018,0,ust],[b-.018,b,0,ust],[a,b,ust-.018,ust]])K(e,u0,u1,y0,y1,k0-.01,k1+(dis?.048:.01),dis?M.koyu:M.mese,1,true);
   if(o.k==='kapi'){const u=o.m==='a'?a+(dis?.042:.021):b-.021,f=dis?(o.p+o.q)/2:o.t>0?o.q:o.p,g=new T.Group();e==='h'?g.position.set(u,0,f):g.position.set(f,0,u);
   const W=o.w-(dis?.064:.042),kapaliA=e==='h'?(o.m==='a'?0:PI):(o.m==='a'?-PI/2:PI/2),acikA=e==='h'?-o.t*PI/2:o.t>0?0:PI;g.rotation.y=dis?kapaliA:acikA;scene.add(g);
   kutu(0,.008,-.02,W,KP-.03,.04,M.mese,1.2,true,g);for(const q of[-1,1]){if(dis){kutu(W-.12,.7,q>0?.05:-.075,.025,1.1,.025,M.koyu,1,false,g);for(const y of[.8,1.65])kutu(W-.117,y,q>0?.02:-.05,.018,.018,.03,M.koyu,1,false,g)}else{kutu(W-.075,.99,q>0?.02:-.05,.02,.02,.03,M.koyu,1,false,g);yum(W-.18,.99,q>0?.045:-.063,.125,.02,.018,M.koyu,.006,g)}}
