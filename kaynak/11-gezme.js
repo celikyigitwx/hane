@@ -7,7 +7,7 @@ const durumu=c=>METIN.durum[c.tur]?.(c,Math.round(tub.dolu*100),tub.bosal)??c.no
 // gizlenen dugmedeki odak kaybolmasin
 const odakVer=e=>e?.focus?.({preventScroll:true}),odakYok=()=>{const a=document.activeElement;return!a||a===document.body||a.checkVisibility?.({visibilityProperty:true})===false};
 // ---- gezme ----
-const GOZ=1.58,BAK={Salon:[4.95,4.2,2.0,.75,1.1],Mutfak:[3.85,5.3,.5,1.05,6.9],Oda:[5.97,4.35,7.47,1,1.75],Banyo:[7.1,6.62,8.75,.95,7.95],Oda2:[10.85,7.45,12.75,.95,5],Park:[9.35,13.7,11.7,.95,10.2],Antre:[5.3,5.15,5.85,1.1,8.3]};
+const GOZ=1.58,BAK={Salon:[4.95,4.2,2.0,.75,1.1],Mutfak:[3.85,5.3,.5,1.05,6.9],Oda:[5.97,4.35,7.47,1,1.75],Banyo:[7.1,6.62,8.75,.95,7.95],Oda2:[10.85,7.45,12.75,.95,5],Park:[13.35,16.9,11.75,.72,12.1],Antre:[5.3,5.15,5.85,1.1,8.3]};
 let gunduz=new URLSearchParams(location.search).has('gunduz'),kip='ust',mod=HAL?.mod||'ev',oda=null,ben={x:0,z:0,yaw:0,pitch:0,yol:[],son:null},gecis=null,ustPos=null;
 // her lambanin gece ve gunduz durumu ayri: hal=[gece,gunduz], gunduz hepsi kapali baslar
 const gorunum=g=>{for(const l of LMB){l.hal[+gunduz]=l.acik;l.acik=l.hal[+g]}gunduz=g;gunYaz()};for(const l of LMB)l.acik=l.hal[+gunduz];
@@ -20,9 +20,9 @@ const q0=new T.Quaternion(),eu=new T.Euler(0,0,0,'YXZ');
 const ucur=(p,q,fov,bit)=>{gecis={t:0,p0:cam.position.clone(),q0:cam.quaternion.clone(),f0:cam.fov,p,q,fov,bit};if(az)gecis.t=1};
 const odaya=(ad,e)=>{const icerden=$('panel').contains(document.activeElement);if(icerden||e){$('panel').scrollTop=0;if(scrollY)scrollTo({top:0,behavior:az?'auto':'smooth'})}
  const[x,z,hx,hy,hz]=BAK[ad],[yw,pt]=aciBul(x,z,hx,hy,hz);
- if(kip==='ic'){adresGit(ad);const Y=yolBul(Gi,ben.x,ben.z,x,z);if(!Y.length&&!az){kip='gecis';oda=ad;const s=nokta(yakin(Gi,x,z));Object.assign(ben,{x:s[0],z:s[1],yaw:yw,pitch:pt,yol:[],son:null});ucur(new T.Vector3(ben.x,GOZ,ben.z),new T.Quaternion().setFromEuler(eu.set(pt,yw,0)),fovIc(),()=>kip='ic');secili();isikYaz();return}ben.yol=Y.slice(1);ben.son=[yw,pt];ben.don=true;if(az){[ben.x,ben.z]=[x,z];ben.yaw=yw;ben.pitch=pt;ben.yol=[];ben.son=null}return}
+ if(kip==='ic'){adresGit(ad);const Y=yolBul(Gi,ben.x,ben.z,x,z);if(!Y.length&&!az){kip='gecis';oda=ad;const s=nokta(yakin(Gi,x,z));Object.assign(ben,{x:s[0],z:s[1],yaw:yw,pitch:pt,yol:[],son:null});ucur(new T.Vector3(ben.x,GOZ+yukseklik(ben.x,ben.z),ben.z),new T.Quaternion().setFromEuler(eu.set(pt,yw,0)),fovIc(),()=>kip='ic');secili();isikYaz();return}ben.yol=Y.slice(1);ben.son=[yw,pt];ben.don=true;if(az){[ben.x,ben.z]=[x,z];ben.yaw=yw;ben.pitch=pt;ben.yol=[];ben.son=null}return}
  if(kip!=='ust')return;girisBit();adresGit(ad);if(!icerden||e?.detail)odakVer(tuval);ustPos=cam.position.clone();kip='gecis';oda=ad;kontrol.enabled=false;const s=nokta(yakin(Gi,x,z));Object.assign(ben,{x:s[0],z:s[1],yaw:yw,pitch:pt,yol:[],son:null});
- ucur(new T.Vector3(ben.x,GOZ,ben.z),new T.Quaternion().setFromEuler(eu.set(pt,yw,0)),fovIc(),()=>{kip='ic';tavanG.visible=cevre.visible=true;ipucu(parmak()?METIN.gezDokun:METIN.gez,7000);if(odakYok())odakVer(tuval)});secili();isikYaz()};
+ ucur(new T.Vector3(ben.x,GOZ+yukseklik(ben.x,ben.z),ben.z),new T.Quaternion().setFromEuler(eu.set(pt,yw,0)),fovIc(),()=>{kip='ic';tavanG.visible=cevre.visible=true;ipucu(parmak()?METIN.gezDokun:METIN.gez,7000);if(odakYok())odakVer(tuval)});secili();isikYaz()};
 const adresGit=ad=>{if(typeof Adres!=='undefined')Adres.git(ad)};
 const odaSec=()=>ipucu(parmak()?METIN.odaSecDokun:METIN.odaSec);
 const yukari=()=>{if(kip!=='ic')return;adresGit(null);const once=oda,pen=$('panel').contains(document.activeElement);kip='gecis';oda=null;tavanG.visible=cevre.visible=false;const m=new T.Matrix4().lookAt(ustPos,merkez,cam.up);ucur(ustPos.clone(),new T.Quaternion().setFromRotationMatrix(m),24,()=>{kip='ust';kontrol.enabled=true;odaSec();secili();isikYaz();boyut();if(odakYok())odakVer(document.querySelector(pen?`section[data-o='${once}'] .odaB`:`.et[data-o='${once}']`))})};

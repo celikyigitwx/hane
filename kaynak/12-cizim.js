@@ -14,7 +14,7 @@ function benKare(d){let ix=0,iz=0;const B=k=>tus.has(k);if(B('ArrowLeft'))ben.ya
  if(ix||iz){ben.yol=[];ben.son=null;const n=Math.hypot(ix,iz),s=1.7*d/n,S=Math.sin(ben.yaw),C=Math.cos(ben.yaw),dx=(-S*iz+C*ix)*s,dz=(-C*iz-S*ix)*s;if(!kapiYol(ben.x,ben.z,dx,dz));else if(Gi[hucre(ben.x+dx,ben.z)])ben.x+=dx;if(kapiYol(ben.x,ben.z,dx,dz)&&Gi[hucre(ben.x,ben.z+dz)])ben.z+=dz}
  else if(ben.yol.length){const[hx,hz]=ben.yol[0],dx=hx-ben.x,dz=hz-ben.z,Q=Math.hypot(dx,dz),s=1.75*d;if(Q<=s){ben.x=hx;ben.z=hz;ben.yol.shift()}else{if(kapiYol(ben.x,ben.z,dx,dz)){ben.x+=dx/Q*s;ben.z+=dz/Q*s}if(ben.don){ben.yaw+=ac(Math.atan2(-dx,-dz),ben.yaw)*Math.min(1,4*d);ben.pitch=ye(ben.pitch,-.12,3,d)}}}
  else if(ben.son){const f=ac(ben.son[0],ben.yaw);ben.yaw+=f*Math.min(1,4*d);ben.pitch=ye(ben.pitch,ben.son[1],4,d);if(Math.abs(f)<.01)ben.son=null}
- const o=odaBul(ben.x,ben.z);if(o!==oda){oda=o;secili();isikYaz()}cam.position.set(ben.x,GOZ,ben.z);cam.quaternion.setFromEuler(eu.set(ben.pitch,ben.yaw,0))}
+ const o=odaBul(ben.x,ben.z);if(o!==oda){oda=o;secili();isikYaz()}cam.position.set(ben.x,GOZ+yukseklik(ben.x,ben.z),ben.z);cam.quaternion.setFromEuler(eu.set(ben.pitch,ben.yaw,0))}
 const etB=[...$('etler').children].map(b=>({b,ad:b.dataset.o,r:ODA.find(o=>o.ad===b.dataset.o).r}));
 // duvarin arkasinda kalan esyanin simgesi gosterilmez
 const gIs=new T.Ray(),gN=new T.Vector3(),gorulur=p=>{gIs.origin.copy(cam.position);gIs.direction.copy(p).sub(cam.position);const L=gIs.direction.length()-.3;gIs.direction.normalize();return!duvarK.some(b=>gIs.intersectBox(b,gN)&&gN.distanceTo(cam.position)<L)};

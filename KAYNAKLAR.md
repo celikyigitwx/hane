@@ -1,11 +1,11 @@
 # Kaynaklar
 
-Modeller ve dokular sayfa açılırken adresinden yüklenir; diske indirilmedi. 
+Modeller ve dokular sayfa açılırken adresinden yüklenir; diske indirilmedi; yalnız araba `varlik/tesla.js` içinde sitenin kendisiyle gelir. 
 
 - **Amazon Berkeley Objects (ABO)**, Amazon.com. Lisans: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . Kaynak: https://amazon-berkeley-objects.s3.amazonaws.com/index.html . Atıf zorunlu. Veri setini hazırlayanlar: Collins ve ark., "ABO: Dataset and Benchmarks for Real-World 3D Object Understanding", CVPR 2022 (tam yazar listesi kaynak sayfasında). Değişiklik: ölçek ve yön ayarlandı, büyük dokular ekranda 1024 piksele küçültüldü, bazı malzemeler sadeleştirildi; bazı koltuk ve halıların rengi değiştirildi. Ürün ve marka adı sayfada gösterilmez, yalnız burada yazılır.
 - **Poly Haven**, CC0. Atıf zorunlu değil.
 
-- **Araba: Car Concept**, Eric Chadwick, Darmstadt Graphics Group GmbH, 2024. Lisans: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . Kaynak: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept . Atıf zorunlu. Değişiklik: boya rengi değiştirildi, dokular, iç parçalar ve plaka çıkarıldı, ölçek ayarlandı.
+- **Araba: 2025 Tesla Model Y**, BloxBloger. Lisans: CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/ . Kaynak: https://sketchfab.com/3d-models/2025-tesla-model-y-619601e7800d418da5922c4fa7833f74 . Atıf zorunlu, ticari kullanım yok (bu proje ders ödevidir). Değişiklik: parçalar malzemeye göre birleştirildi, üçgen sayısı azaltıldı, Draco ile sıkıştırıldı, malzemeler ve boya rengi yeniden yapıldı. Tesla adı ve modeli sahibinindir; sitenin Tesla ile bağlantısı yoktur.
 
 ## Tek tek
 - B07B4ZQXKT: Amazon Brand – Rivet Contemporary Striated Jute Area Rug, 7' 5" x 5' 3", Off White. Amazon Berkeley Objects, CC BY 4.0
