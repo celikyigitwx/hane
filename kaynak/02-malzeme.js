@@ -31,7 +31,7 @@ const sabit=[],tavanG=new T.Group();scene.add(tavanG);
 let kay=0; // bir esya obegini topluca x yonunde kaydirir (yalniz sahneye dogrudan eklenenler)
 const ekle=(g,m,x,y,z,ust=scene)=>{const n=new T.Mesh(g,m);n.position.set(ust===scene?x+kay:x,y,z);n.castShadow=n.receiveShadow=true;ust.add(n);sabit.push(n);return n};
 const canli=n=>{const i=sabit.indexOf(n);if(i>=0)sabit.splice(i,1);return n},canliG=g=>{g.traverse(n=>n.isMesh&&canli(n));return g};
-const PERDE=[],tub={},CZ=[],SEFFAF=[];
+const tub={},CZ=[],SEFFAF=[];
 const kutu=(x,y,z,w,h,d,m,k=1.6,dik=false,ust)=>ekle(uv(new T.BoxGeometry(w,h,d),w,h,d,k,dik),m,x+w/2,y+h/2,z+d/2,ust);
 const yum=(x,y,z,w,h,d,m,r=.05,ust)=>{const g=new RoundedBoxGeometry(w,h,d,4,Math.min(r,w/2.01,h/2.01,d/2.01));if(m.map||m.normalMap){const u=g.attributes.uv,k=m.map?1.1:.5,n=u.count/6,Y=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]],o=Math.random();for(let i=0;i<u.count;i++){const[a,b]=Y[i/n|0];let p=u.getX(i)*a/k,q=u.getY(i)*b/k;if(b>a)[p,q]=[q,p];u.setXY(i,p+o,q+o)}}return ekle(g,m,x+w/2,y+h/2,z+d/2,ust)}; // damar uzun kenar boyunca
 const sil=(x,y,z,a,b,h,m,ust)=>ekle(new T.CylinderGeometry(a,b,h,28),m,x,y+h/2,z,ust);
