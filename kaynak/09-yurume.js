@@ -1,7 +1,7 @@
 // ---- yurume haritasi: planla ayni engeller ----
-const g_=.05,GW=300,GH=306,X0=-.5,Z0=-.5,hucre=(x,z)=>Math.floor((z-Z0)/g_)*GW+Math.floor((x-X0)/g_),nokta=i=>[X0+(i%GW+.5)*g_,Z0+(Math.floor(i/GW)+.5)*g_];
+const g_=.05,GW=316,GH=306,X0=-1.3,Z0=-.5,hucre=(x,z)=>Math.floor((z-Z0)/g_)*GW+Math.floor((x-X0)/g_),nokta=i=>[X0+(i%GW+.5)*g_,Z0+(Math.floor(i/GW)+.5)*g_];
 const icte=(r,x,z)=>x>r[0]&&x<r[0]+r[2]&&z>r[1]&&z<r[1]+r[3];
-const engel=EV.es.filter(e=>!/^(raf|tab|hali)$/.test(e[0])).map(e=>[...e.slice(1,5),e[0]]);engel.push([3.95,3.4,.3,.3,'lamb'],[0,1.5,.16,1.1,'p'],[4.04,6.85,.16,.7,'p'],[6.72,7.02,.2,.7,'p'],[13.68,5.6,.16,1.1,'p'],[...ARABA,'araba'],[10.3,8.76,.4,.2,'sarj'],[4.32,5.95,.15,.7,'p'],[9.41,6.29,.34,.34,'tabure']);
+const engel=EV.es.filter(e=>!/^(raf|tab|hali)$/.test(e[0])).map(e=>[...e.slice(1,5),e[0]]);engel.push([.1,2.85,.3,.3,'lamb'],[-.8,1.5,.16,1.1,'p'],[4.04,6.85,.16,.7,'p'],[6.72,7.02,.2,.7,'p'],[13.68,5.6,.16,1.1,'p'],[...ARABA,'araba'],[10.3,8.76,.4,.2,'sarj'],[4.32,5.95,.15,.7,'p'],[9.41,6.29,.34,.34,'tabure']);
 for(const o of dl)if(o.k==='kapi'&&o.q-o.p<.2){const u=o.m==='a'?o.a:o.a+o.w-.05,f=o.t>0?o.q:o.p-o.w;engel.push(o.o==='h'?[u,f,.05,o.w]:[f,u,o.w,.05])}
 const acik=(x,z)=>(ODA.some(o=>icte(o.r,x,z))||dl.some(o=>!o.pen&&o.q-o.p<.2&&(o.o==='h'?icte([o.a,o.p-.03,o.w,.18],x,z):icte([o.p-.03,o.a,.18,o.w],x,z))));
 const harit=(yr,haric=/^$/)=>{const F=new Uint8Array(GW*GH),E=engel.filter(e=>!haric.test(e[4]||'x'));for(let i=0;i<F.length;i++){const[x,z]=nokta(i);F[i]=acik(x,z)&&!E.some(e=>icte(e,x,z))?1:0}const G=F.slice(),k=Math.round(yr/g_);for(let i=0;i<F.length;i++)if(!F[i]){const a=i%GW,b=i/GW|0;for(let q=-k;q<=k;q++)for(let p=-k;p<=k;p++)if(p*p+q*q<=k*k){const c=a+p,d=b+q;if(c>=0&&d>=0&&c<GW&&d<GH)G[d*GW+c]=0}}return G};

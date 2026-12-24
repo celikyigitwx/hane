@@ -11,10 +11,10 @@ for(const[o,u0,u1,n0,n1]of EV.duv){
 for(const[o,u0,u1,n,s]of EV.dis){const D=dl.filter(d=>d.o===o&&(Math.abs(d.p-n)<.01||Math.abs(d.q-n)<.01));for(const[a,b,y0,y1]of parca(u0,u1,0,H,D))K(o,a,b,y0,y1,s<0?n-.035:n,s<0?n:n+.035,M.dis,1.5)}
 // ic yuzler: odanin boyasi 12 mm kabuk, altinda 2 cm golge derzi, supurgelik yok
 const ODA=EV.oda.map(o=>({ad:o.ad,r:o.r[0]}));
-for(const o of ODA){const[x,z,w,d]=o.r,ban=o.ad==='Banyo',t=.012;let yi=-1;
+for(const o of ODA){const[x,z,w,d]=o.r,ban=o.ad==='Banyo',t=.012;
  for(const[e,u0,u1,n,s,D]of[['h',x,x+w,z,1,dl.filter(q=>q.o==='h'&&Math.abs(q.q-z)<.01)],['h',x,x+w,z+d,-1,dl.filter(q=>q.o==='h'&&Math.abs(q.p-z-d)<.01)],['v',z,z+d,x,1,dl.filter(q=>q.o==='v'&&Math.abs(q.q-x)<.01)],['v',z,z+d,x+w,-1,dl.filter(q=>q.o==='v'&&Math.abs(q.p-x-w)<.01)]]){
-  const vur=VURGU[o.ad].includes(++yi),m=vur&&!ban?M['oda'+o.ad]:M.yesil;const B=(a,b,y0,y1,k,mt,uk)=>K(e,a,b,y0,y1,s>0?n:n-k,s>0?n+k:n,mt,uk);
-  for(const[a,b,y0,y1]of parca(u0,u1,.02,H,D))B(a,b,y0,y1,t,ban?(vur?M.fayans:M.fayansA):m,ban?1.43:1.8);
+  const B=(a,b,y0,y1,k,mt,uk)=>ban&&mt===M.fayans?e==='h'?karo(a,y0,s>0?n:n-k,b-a,y1-y0,k,mt,1.5):karo(s>0?n:n-k,y0,a,k,y1-y0,b-a,mt,1.5):K(e,a,b,y0,y1,s>0?n:n-k,s>0?n+k:n,mt,uk);
+  for(const[a,b,y0,y1]of parca(u0,u1,.02,H,D))B(a,b,y0,y1,t,ban?M.fayans:M.yesil,1.8);
   for(const[a,b,y0,y1]of parca(u0,u1,0,.02,D))B(a,b,y0,y1,.002,M.koyu,1)}}
 // kapilar ve pencereler
 for(const o of dl){if(o.k==='bos')continue;const e=o.o,a=o.a,b=o.a+o.w,ust=o.b+o.h,dis=o.q-o.p>.2,k0=o.p-.004,k1=o.q+.004;
