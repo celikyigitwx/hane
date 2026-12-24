@@ -13,7 +13,7 @@ for(const[o,u0,u1,n,s]of EV.dis){const D=dl.filter(d=>d.o===o&&(Math.abs(d.p-n)<
 const ODA=EV.oda.map(o=>({ad:o.ad,r:o.r[0]}));
 for(const o of ODA){const[x,z,w,d]=o.r,ban=o.ad==='Banyo',t=.012;
  for(const[e,u0,u1,n,s,D]of[['h',x,x+w,z,1,dl.filter(q=>q.o==='h'&&Math.abs(q.q-z)<.01)],['h',x,x+w,z+d,-1,dl.filter(q=>q.o==='h'&&Math.abs(q.p-z-d)<.01)],['v',z,z+d,x,1,dl.filter(q=>q.o==='v'&&Math.abs(q.q-x)<.01)],['v',z,z+d,x+w,-1,dl.filter(q=>q.o==='v'&&Math.abs(q.p-x-w)<.01)]]){
-  const B=(a,b,y0,y1,k,mt,uk)=>ban&&mt===M.fayans?e==='h'?karo(a,y0,s>0?n:n-k,b-a,y1-y0,k,mt,1.5):karo(s>0?n:n-k,y0,a,k,y1-y0,b-a,mt,1.5):K(e,a,b,y0,y1,s>0?n:n-k,s>0?n+k:n,mt,uk);
+  const B=(a,b,y0,y1,k,mt,uk)=>ban&&mt===M.fayans?e==='h'?karo(a,y0,s>0?n:n-k,b-a,y1-y0,k,mt,1.43):karo(s>0?n:n-k,y0,a,k,y1-y0,b-a,mt,1.43):K(e,a,b,y0,y1,s>0?n:n-k,s>0?n+k:n,mt,uk);
   for(const[a,b,y0,y1]of parca(u0,u1,.02,H,D))B(a,b,y0,y1,t,ban?M.fayans:M.yesil,1.8);
   for(const[a,b,y0,y1]of parca(u0,u1,0,.02,D))B(a,b,y0,y1,.002,M.koyu,1)}}
 // kapilar ve pencereler
