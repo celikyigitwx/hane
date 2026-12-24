@@ -1,0 +1,31 @@
+
+<main>
+<div id="sahne">
+<div class="logo">Hane</div>
+<div id="etler"></div><div id="noktalar"></div>
+<nav class="odalar" id="odalar" data-ma="odalar" hidden></nav>
+<div class="odalar" id="modlar" role="group" data-ma="modlar"></div>
+<p id="ipucu" role="status" aria-live="polite"></p>
+<div id="olcek" hidden><span></span><i></i><span></span></div>
+<button class="et" id="gun"></button>
+<div id="yuk" data-m="hazirlaniyor"></div>
+</div>
+<aside class="panel ust" id="panel" data-ma="panel">
+<section id="ozetB">
+<header><h1 id="bas" data-m="evim"></h1><p id="durum"></p></header>
+<dl>
+<div><dt data-m="ortSicaklik"></dt><dd id="oIsi"></dd></div>
+<div><dt data-m="acikIsik"></dt><dd id="oIsik"></dd></div>
+<div><dt data-m="kapi"></dt><dd id="oKapi"></dd></div>
+<div><dt data-m="harcama"></dt><dd id="oEnerji"></dd></div>
+</dl>
+</section>
+<div class="evB" id="evB">
+<section id="uyari" hidden><h2 tabindex="-1" data-m="dikkat"></h2><ul id="uyariL"></ul></section>
+<section id="sahneB"><h2 data-m="sahneler"></h2><div id="sahneler"></div><p class="alt"><span id="sahneN"></span> <button class="duz" id="geriAl" hidden></button></p></section>
+<div id="odaL"></div>
+<p class="alt" id="ornek" data-m="ornek"></p>
+</div>
+</aside>
+</main>
+<script>for(const e of document.querySelectorAll('[data-m]'))e.textContent=METIN[e.dataset.m];for(const e of document.querySelectorAll('[data-ma]'))e.setAttribute('aria-label',METIN[e.dataset.ma])</script>

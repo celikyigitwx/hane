@@ -1,0 +1,13 @@
+// ---- oda katmanlari: sicaklik ve enerji haritasi, kirmizi uyari, fareyle ustune gelme. Her oda parcasi: yerde duz renk + duvar diplerinde yukari dogru sonen isik ----
+const gecisD=(()=>{const c=document.createElement('canvas');c.width=4;c.height=128;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'#000');g.addColorStop(.35,'#1c1c1c');g.addColorStop(1,'#d0d0d0');x.fillStyle=g;x.fillRect(0,0,4,128);return new T.CanvasTexture(c)})();
+const KATMAN=ODA.map(o=>{const[x,z,w,d]=o.r,yer=new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),dik=new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,alphaMap:gecisD}),g=new T.Group(),h=o.ad==='Park'?.5:1.9;
+ const a=new T.Mesh(new T.PlaneGeometry(w,d).rotateX(-PI/2),yer);a.position.set(x+w/2,o.ad==='Park'?-.032:.022,z+d/2);g.add(a);
+ const P=[[w,x+w/2,z+.03,0],[w,x+w/2,z+d-.03,0],[d,x+.03,z+d/2,PI/2],[d,x+w-.03,z+d/2,PI/2]].filter((_,i)=>!(o.ad==='Antre'&&(w<3?i===3:i===2)));for(const[u,px,pz,r]of P){const m=new T.Mesh(new T.PlaneGeometry(u,h),dik);m.position.set(px,a.position.y+h/2,pz);m.rotation.y=r;g.add(m)}
+ g.visible=false;g.renderOrder=3;scene.add(g);SEFFAF.push(g);return{ad:o.ad,g,yer,dik,ol:0,renk:new T.Color('#fff')}});
+const karis=(D,x)=>{for(let i=1;i<D.length;i++)if(x<=D[i][0]||i===D.length-1){const k=T.MathUtils.clamp((x-D[i-1][0])/(D[i][0]-D[i-1][0]),0,1);return new T.Color(D[i-1][1]).lerp(new T.Color(D[i][1]),k)}};
+const ISIR=[[17,'#1f5bff'],[19,'#1fb0d8'],[20.5,'#5fc36a'],[22,'#ffa51f'],[24,'#f0401c']],ENR=[[0,'#1f8a5b'],[.35,'#9ac23c'],[.7,'#ffb01f'],[1,'#e8431c']];
+const isiOf=o=>CZ.find(c=>c.oda===o&&c.tur==='isi');
+// ornek tuketim, watt. Petek: hedefe gore; buzdolabi hep calisir
+const WATT={lamba:9,tv:110,pc:160,ocak:1800,isitici:2000,camasir:500,sarj:3700},wattOf=c=>c.tur==='isi'?Math.max(0,c.hedef-17)*70:c.tur==='buz'?(c.acik?120:60):c.acik?WATT[c.tur]||0:0,odaWatt=o=>CZ.reduce((t,c)=>t+(c.oda===o?wattOf(c):0),0);
+const katmanKare=d=>{for(const k of KATMAN){let r=null,ol=0;if(kip==='ust'&&!giris){const uy=CZ.some(c=>c.oda===k.ad&&riskli(c));if(uy){r=new T.Color('#ff1f14');ol=.62+(az?0:.2*Math.sin(t*3.2))}else if(mod==='isi'){const i=isiOf(k.ad);if(i){r=karis(ISIR,i.simdi);ol=.78}}else if(mod==='enerji'){r=karis(ENR,Math.min(1,Math.sqrt(odaWatt(k.ad)/2200)));ol=.78}if(uzer===k.ad){if(!r){r=new T.Color(cssRenk('--isik'));ol=.3}else ol=Math.min(.92,ol+.14)}}
+  if(r)k.renk.lerp(r,k.ol<.02?1:1-Math.exp(-6*d));k.ol=ye(k.ol,ol,az?60:7,d);k.g.visible=k.ol>.01;k.yer.color.copy(k.renk);k.dik.color.copy(k.renk);k.yer.opacity=k.ol*.82;k.dik.opacity=k.ol}};

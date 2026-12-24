@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hane: 3 boyutlu akıllı ev</title>
+<meta name="description" content="Evini 3 boyutlu gör: ışıklar, ısıtma, musluklar, kapı kilidi ve araç şarjı tek ekranda.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/*STIL*/</style>
+<script>
+// Arayuzun butun yazilari burada. Ingilizce icin ayni anahtarlarla ikinci bir nesne yeter; html'de data-m (metin) ve data-ma (aria-label) anahtari gosterir.
+window.METIN={
+ hazirlaniyor:'Ev hazırlanıyor…',evim:'Evim',yolunda:'Her şey yolunda',uyariVar:n=>n+' uyarı var',
+ panel:'Ev yönetimi',odalar:'Odalar',tumEv:'Tüm ev',dikkat:'Dikkat',modlar:'Evin üstünde gösterilen bilgi',
+ oda:{Oda:'Oda 1',Oda2:'Oda 2',Park:'Park alanı'},cihaz:{}, // gorunen adlar. Bos kalan oldugu gibi yazilir
+ sahne:'3 boyutlu ev. Odanın içinde ok tuşlarıyla yürü, Escape ile tüm eve dön.',
+ mod:{ev:'Ev',isik:'Işıklar',isi:'Sıcaklık',enerji:'Enerji',guven:'Güvenlik'},
+ modNe:{ev:'Gezmek istediğin odaya bas',isik:'Lambaya basınca yanar ya da söner',isi:'Mavi serin, turuncu sıcak oda',enerji:'Yeşil az, kırmızı çok harcayan oda',guven:'Musluk, ocak, buzdolabı ve kapı'},
+ olcek:{isi:['17°','24°'],enerji:['Az','Çok']},
+ odaSec:'Gezmek istediğin odaya tıkla',odaSecDokun:'Gezmek istediğin odaya dokun',
+ gez:'Sürükleyerek bak, yere tıklayıp yürü. Eşyalar simgelerine tıklayınca çalışır.',gezDokun:'Sürükleyerek bak, yere dokunup yürü. Eşyalar simgelerine dokununca çalışır.',
+ geceGor:'Geceyi göster',gunduzGor:'Gündüzü göster',
+ ortSicaklik:'Ortalama sıcaklık',acikIsik:'Işıklar',kapi:'Kapı',harcama:'Şu an harcanan',kapali:'Kilitli',kapiAcik:'Kilitli değil',ornek:'Değerler örnektir.',
+ sahneler:'Tek tuşla ayarla',sahneSec:'Birine bas, ev ona göre değişsin.',geriAl:'Geri al',geriAlindi:'Ev önceki hâline döndü',
+ sahneAd:{gunaydin:'Günaydın',film:'Film',gece:'İyi geceler',cikis:'Evden çıktım'},
+ sahneNe:{gunaydin:'Perdeler açık, su ısınıyor, ev 21 derece.',film:'Televizyon açık, salonun ışığı ve perdesi kapalı.',gece:'Işıklar kapalı, kapı kilitli, ev 19 derece.',cikis:'Her şey kapalı, kapı kilitli, ev 18 derece.'},
+ sahneOldu:{gunaydin:'Günaydın! Perdeler açıldı',film:'İyi seyirler! Işıklar kapandı',gece:'İyi geceler! Kapı kilitlendi',cikis:'Güle güle! Her şey kapandı, kapı kilitlendi'},
+ isik:n=>n?n+' ışık açık':'Işıklar kapalı',isikKisa:n=>n?n+' açık':'Kapalı',derece:n=>n+'°',yuzde:n=>'%'+n,ondalik:',',guvende:'Güvende',disari:'Dışarıda',
+ kw:w=>w>=1000?(w/1000).toFixed(1).replace('.',',')+' kW':Math.round(w)+' W',
+ isiDus:'Isıyı düşür',isiArt:'Isıyı artır',isitma:o=>o+' ısıtma',
+ durum:{lamba:c=>c.acik?'Açık':'Kapalı',tv:c=>c.acik?'Film oynuyor':'Kapalı',pc:c=>c.acik?'Açık':'Kapalı',perde:c=>c.acik?'Açık':'Kapalı',
+  musluk:c=>c.acik?'Su akıyor':'Kapalı',kuvet:(c,d,b)=>c.acik?`Su akıyor, %${d} dolu`:b?'Boşalıyor':d>95?'Dolu, basınca boşalır':'Kapalı',
+  ocak:c=>c.acik?'Yanıyor':'Kapalı',isitici:c=>c.acik?'Kaynatıyor':'Kapalı',buz:c=>c.acik?'Açık':'Kapalı',camasir:c=>c.acik?'Yıkıyor':'Kapalı',
+  kilit:c=>c.acik?'Kilitli':'Kilitli değil',sarj:c=>(c.acik?'Şarj oluyor, %':'Şarj durdu, %')+Math.floor(c.pil),isi:c=>(c.acik?'Şu an ':'Kapalı, ')+c.simdi.toFixed(1).replace('.',',')+'°'},
+ risk:{musluk:()=>'Musluk açık',kuvet:()=>'Küvet doluyor',ocak:()=>'Ocak yanıyor',buz:()=>'Buzdolabı açık',kilit:()=>'Kapı kilitli değil'},
+ kapat:'Kapat',kilitle:'Kilitle',odayaGit:(m,o)=>`${m}. ${o} bölümüne git`,isle:(m,d)=>`${d}: ${m}`,dil:'tr',
+ uyari:{dakika:n=>n+' dakikadır',saat:n=>n+' saattir',acik:(a,s)=>`${a} ${s} açık`,buz:'Buzdolabı açık kaldı',mutfakMuslugu:'Mutfak musluğu'},
+ suKaynadi:'Su kaynadı, ısıtıcı kendini kapattı',kuvetDoldu:'Küvet doldu, musluk kapandı',sarjDoldu:'Araba doldu, şarj kapandı',eksikEsya:'Bazı eşyalar yüklenemedi, ev eksik görünebilir'};
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
