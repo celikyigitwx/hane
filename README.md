@@ -1,12 +1,13 @@
 # Hane
 
-Evin içindeki akıllı eşyaların 3 boyutlu bir ev üzerinden izlenip yönetildiği web sitesi. Işıklar, ısıtma, musluklar, kapı kilidi ve araç şarjı hem evin üstünden hem sağdaki pencereden açılıp kapanır. Bir odaya tıklayınca içine girilir ve yürünür.
+Evin içindeki akıllı eşyaların 3 boyutlu bir ev üzerinden izlenip yönetildiği web sitesi. Işıklar, ısıtma, musluklar, kapı kilidi, jakuzi ve araç şarjı hem evin üstünden hem sağdaki pencereden açılıp kapanır. Site evin dıştan görünümüyle açılır; eve tıklayınca çatı kalkar, içi görünür. Bir odaya tıklayınca içine girilir ve yürünür.
 
 Web Tasarımı dersi final projesidir. Evdeki değerler örnektir, gerçek bir cihaza bağlı değildir.
 
 ## Teknolojiler
 - HTML, CSS, JavaScript (ES modülleri)
 - Three.js 0.170
+- Liquid Glass UI (cam düğmeler, WebGL2) ve Phosphor simgeleri
 - Node.js, yalnız derleme ve deneme için
 - Claude Code, kod yazımında yardımcı
 

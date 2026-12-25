@@ -1,6 +1,6 @@
 # Kaynaklar
 
-Modeller ve dokular sayfa açılırken adresinden yüklenir; diske indirilmedi; yalnız araba `varlik/tesla.js` içinde sitenin kendisiyle gelir. 
+Modeller ve dokular sayfa açılırken adresinden yüklenir; diske indirilmedi. Yalnız araba `varlik/tesla.js` içinde sitenin kendisiyle gelir. 
 
 - **Amazon Berkeley Objects (ABO)**, Amazon.com. Lisans: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . Kaynak: https://amazon-berkeley-objects.s3.amazonaws.com/index.html . Atıf zorunlu. Veri setini hazırlayanlar: Collins ve ark., "ABO: Dataset and Benchmarks for Real-World 3D Object Understanding", CVPR 2022 (tam yazar listesi kaynak sayfasında). Değişiklik: ölçek ve yön ayarlandı, büyük dokular ekranda 1024 piksele küçültüldü, bazı malzemeler sadeleştirildi; bazı koltuk ve halıların rengi değiştirildi. Ürün ve marka adı sayfada gösterilmez, yalnız burada yazılır.
 - **Poly Haven**, CC0. Atıf zorunlu değil.
@@ -32,7 +32,11 @@ Modeller ve dokular sayfa açılırken adresinden yüklenir; diske indirilmedi; 
 - walnut_veneer: https://polyhaven.com/a/walnut_veneer, CC0
 - wool_boucle: https://polyhaven.com/a/wool_boucle, CC0
 
-## Kod ve yazı tipleri
+Evin dışı (çatı, cephe, jakuzi, teras, ağaçlar, çit, sokak) bu proje için kodla modellendi, hazır model değildir. Verandadaki saksı bitkileri yukarıdaki shrub_02 modelidir.
+
+## Kod, simge ve yazı tipleri
 - Three.js 0.170, MIT, https://threejs.org
+- **Cam düğmeler: Liquid Glass UI**, Bilal Abdullah Gürsen, MIT, https://github.com/bilalgursen/liquid-glass . Motorun iki dosyası `arac/cam/` içinde birebir durur, değiştirilmedi; esbuild ile `varlik/cam.js` olarak paketlendi. Buzlu yüzey: Glass HQ, unzoid, ktiays, MIT. Lisans metni: `arac/cam/LICENSE`. Motoru sahneye bağlayan kod (`kaynak/12-dcam.js`) bu projeye aittir.
+- **Simgeler: Phosphor Icons 2.1.1**, MIT, https://phosphoricons.com . Panjur, kilit, jakuzi, alev, musluk ve çamaşır makinesi simgeleri ile lambanın teli bu proje için çizildi.
 - Familjen Grotesk ve Figtree, SIL Open Font License, Google Fonts
 
