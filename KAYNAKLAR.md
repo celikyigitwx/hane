@@ -37,6 +37,6 @@ Evin dışı (çatı, cephe, jakuzi, teras, ağaçlar, çit, sokak) bu proje iç
 ## Kod, simge ve yazı tipleri
 - Three.js 0.170, MIT, https://threejs.org
 - **Cam düğmeler: Liquid Glass UI**, Bilal Abdullah Gürsen, MIT, https://github.com/bilalgursen/liquid-glass . Motorun iki dosyası `arac/cam/` içinde birebir durur, değiştirilmedi; esbuild ile `varlik/cam.js` olarak paketlendi. Buzlu yüzey: Glass HQ, unzoid, ktiays, MIT. Lisans metni: `arac/cam/LICENSE`. Motoru sahneye bağlayan kod (`kaynak/12-dcam.js`) bu projeye aittir.
-- **Simgeler: Phosphor Icons 2.1.1**, MIT, https://phosphoricons.com . Panjur, kilit, jakuzi, alev, musluk ve çamaşır makinesi simgeleri ile lambanın teli bu proje için çizildi.
+- **Simgeler:** iki katmanlı cihaz simgeleri bu proje için çizildi (`kaynak/11-a-simge.js`). Yalnız ay, ok, artı ve eksi Phosphor Icons 2.1.1 setindendir, MIT, https://phosphoricons.com .
 - Familjen Grotesk ve Figtree, SIL Open Font License, Google Fonts
 
