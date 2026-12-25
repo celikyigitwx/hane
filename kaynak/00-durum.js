@@ -1,7 +1,7 @@
 if(window.evsiz&&typeof EVSIZ==='undefined')throw Error('Ev geç yüklendi, pencere zaten 3B olmadan açık');window.basladi=true;
 // ---- sabit haller: ?hal=gunduz | gece | sicaklik, istege bagli &temiz ve #salon. Ayni pencere boyutunda her acilista ayni kare; ilk dokunusta ev canlanir ----
 const HAL=(()=>{const q=new URLSearchParams(location.search),ad=q.get('hal');if(!/^(gunduz|gece|sicaklik)$/.test(ad||''))return null;let s=20261;Math.random=()=>(s=s*16807%2147483647)/2147483647;if(q.has('temiz'))document.body.classList.add('temiz');return{ad,sabit:true,oturdu:false,gunduz:ad!=='gece',mod:ad==='sicaklik'?'isi':'ev',T:3.2}})();
-const ODALAR=['Salon','Mutfak','Oda','Oda2','Banyo','Antre','Park'];
+const ODALAR=['Salon','Mutfak','Oda','Oda2','Banyo','Antre','Park','Bahce'];
 // ---- durum: kayit ve uyari. Sunucu yok, hepsi tarayicida. CZ ve tub sonraki parcalarda; burada yalniz islev icinden okunur ----
 const Durum=(()=>{
  const AD='hane-durum',SURUM=1,DK=60e3,SINIR={musluk:DK,ocak:2*DK,buz:DK/2}; // ne kadar acik kalinca uyarilir
@@ -25,7 +25,7 @@ const Durum=(()=>{
  const bak=()=>{if(!kuruldu)return;const n=Date.now();for(const q of CZ)if(!q.acik)q.den=0;else if(!q.den)q.den=n;yaz();const h=JSON.stringify(uyarilar());if(h!==sonH){sonH=h;dinleyen.forEach(haber)}};
  return{kur,bak,uyarilar,dinle:fn=>{dinleyen.add(fn);queueMicrotask(()=>kuruldu&&haber(fn));return()=>dinleyen.delete(fn)}}})();
 // ---- oda adresleri: secerek girilen oda gecmise eklenir, yuruyerek girilen yalniz adresi degistirir ----
-const Adres=(()=>{const YOL={Salon:'salon',Mutfak:'mutfak',Oda:'oda-1',Oda2:'oda-2',Banyo:'banyo',Antre:'antre',Park:'park'},bul=()=>Object.keys(YOL).find(k=>'#'+YOL[k]===location.hash.toLowerCase())||null;let bekle=false;
+const Adres=(()=>{const YOL={Salon:'salon',Mutfak:'mutfak',Oda:'oda-1',Oda2:'oda-2',Banyo:'banyo',Antre:'antre',Park:'park',Bahce:'bahce'},bul=()=>Object.keys(YOL).find(k=>'#'+YOL[k]===location.hash.toLowerCase())||null;let bekle=false;
  const yaz=(ad,nasil)=>{if(bul()!==ad)try{history[nasil](null,'',ad?'#'+YOL[ad]:location.pathname+location.search)}catch{/* gomulu sayfada gecmis kapali olabilir */}};
  const uygula=()=>{if(kip==='gecis'){bekle=true;return}bekle=false;const ad=bul();if(!ad)yukari();else if(kip==='ust'||oda!==ad||ben.yol.length)odaya(ad)};
  return{git:ad=>yaz(ad,'pushState'),basla(){addEventListener('popstate',uygula);if(bul())uygula()},
