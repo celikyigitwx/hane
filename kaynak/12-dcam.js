@@ -6,14 +6,14 @@ const Cam=(()=>{const bos={kare(){},sec(){}};if(typeof EVSIZ!=='undefined'||!win
  // koyu cam: kapali esya ve gece. Acik cam: gunduz cubuklari. Renk yalniz durum soyler: yanan lamba, acik esya, uyari
  const giydir=(e,o)=>{const c=document.createElement('canvas'),v={canvas:c,ctx:c.getContext('2d'),dirty:true,visible:false,flash:o.flash??1,pressArea:e,step:()=>false,drawn(){e.dataset.cam='var'},lost(){delete e.dataset.cam}};c.className='cam';c.setAttribute('aria-hidden','true');e.append(c);let w=0,h=0;
   const olc=()=>{w=o.boy||e.offsetWidth;h=o.boy||e.offsetHeight-(o.kis||0);v.dirty=true;E.wake()};new ResizeObserver(olc).observe(e);
-  v.lens=()=>{if(!w||!h)return null;const s=o.hal(),k=h/120,f=CAM.faceOf('hybrid',w,h,s.koyu),p=Math.ceil(2.5*Math.max(10,f.shadow.sigma))+2,W2=w+2*p,H2=h+2*p+f.shadow.y;f.frost=o.buz??10;if(s.tint)f.tint={color:s.tint,alpha:s.a};
+  v.lens=()=>{if(!w||!h)return null;const s=o.hal(),k=h/120,f=CAM.faceOf('hybrid',w,h,s.koyu),p=Math.ceil(2.5*Math.max(10,f.shadow.sigma))+2,W2=w+2*p,H2=h+2*p+f.shadow.y;f.frost=o.buz??10;if(s.tint)f.tint={color:s.tint,alpha:s.a};if(o.boy){f.shine*=1.7;f.sheen*=2.4;if(f.kitLight)f.kitLight=1;f.shadow={y:3,sigma:5,alpha:.3}}
    const r=e.getBoundingClientRect(),x=r.left+(r.width-w)/2-p,y=r.top+(r.height-h)/2-p,z=s.koyu?[.07,.1,.12]:[.92,.94,.94];
    return{left:(e.offsetWidth-w)/2-p-e.clientLeft,top:(e.offsetHeight-h)/2-p-e.clientTop,width:W2,height:H2,unit:k,cx:p+w/2,cy:p+h/2,hx:w/2,hy:h/2,radius:999,bodyX:0,bevel:50.4,face:f,shadow:.066,shadowSoftness:20.4,shadowOffset:11,strength:1,color:z,surface:z,edgeClear:.2,cursorLight:true,pointerLight:true,
     refraction:{paint(b){b.fillStyle='#223';b.fillRect(0,0,W2,H2);b.drawImage(kare_,sR.left-x,sR.top-y,sR.width,sR.height)},refract:44,magnify:0,dispersion:.12,blurCenter:.35,blurEdge:2.2,frost:0,blur:f.frost},screenX:r.left+r.width/2,screenY:r.top+r.height/2,scale:1}};
   v.gor=o.gor;v.hal=o.hal;v.son='';V.push(v);E.add(v);return v};
  // yazi tasiyan cam: arkadaki lekeler yaziyi bozmasin diye daha buzlu ve kendi renginde (HIG, Liquid Glass: yazi varsa 'regular')
  const GUN={koyu:false,tint:renk('#f3f7f6'),a:.56},GECE={koyu:true,tint:renk('#0d161b'),a:.5},tema=()=>gunduz?GUN:GECE;
- for(const c of CZ)giydir(c.nokta,{boy:40,buz:5,gor:()=>c.gor,hal:()=>riskli(c)?{koyu:true,tint:R.risk,a:.88}:c.acik&&c.tur!=='kilit'?{koyu:false,tint:c.tur==='lamba'?R.isik:R.beyaz,a:c.tur==='lamba'?.86:.8}:{koyu:true,tint:renk('#0d161b'),a:.42}});
+ for(const c of CZ)giydir(c.nokta,{boy:42,buz:5,gor:()=>c.gor,hal:()=>riskli(c)?{koyu:true,tint:R.risk,a:.88}:c.acik&&c.tur!=='kilit'?{koyu:false,tint:c.tur==='lamba'?R.isik:R.beyaz,a:c.tur==='lamba'?.84:.86}:{koyu:true,tint:renk('#0d161b'),a:.3}});
  for(const q of etB)giydir(q.b,{kis:8,gor:()=>kip==='ust'&&!giris&&!q.b.hidden,hal:()=>q.b.classList.contains('riskli')?{koyu:true,tint:R.risk,a:.88}:tema()});
  const bas=document.querySelector('.panel header'),logo=document.querySelector('.logo'),genis=matchMedia('(min-width:900px)');
  giydir(bas,{flash:0,gor:()=>genis.matches,hal:tema});giydir(logo,{flash:0,gor:()=>!genis.matches,hal:tema});giydir($('gun'),{gor:()=>true,hal:tema});
