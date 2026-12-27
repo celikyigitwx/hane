@@ -19,7 +19,7 @@ const Durum=(()=>{
   kuruldu=true;guncelle();bak();addEventListener('pagehide',yaz);document.addEventListener('visibilitychange',()=>document.hidden&&yaz())};
  const sure=ms=>ms<60*DK?METIN.uyari.dakika(Math.max(1,Math.floor(ms/DK))):METIN.uyari.saat(Math.floor(ms/DK/60));
  // suresi dolan esyalar: cumle ne kadardir acik kaldigini soyler
- const uyarilar=()=>{const n=Date.now(),U=[],Y=METIN.uyari,ad=q=>q.ad==='Musluk'?Y.mutfakMuslugu:METIN.cihaz[q.ad]||q.ad;for(const q of CZ){const s=SINIR[q.tur],g=q.acik&&q.den?n-q.den:0;if(s&&g>=s)U.push({id:anahtar(q),oda:q.oda,metin:q.tur==='buz'?Y.buz:Y.acik(ad(q),sure(g))})}return U};
+ const uyarilar=()=>{const n=Date.now(),U=[],Y=METIN.uyari,ad=q=>q.ad==='Musluk'?Y.mutfakMuslugu:METIN.cihaz[q.ad]||q.ad;for(const q of CZ){const s=SINIR[q.tur],g=q.acik&&q.den?n-q.den:0;if(s&&g>=s)U.push({id:anahtar(q),oda:q.oda,metin:Y.acik(ad(q),sure(g),q.tur)})}return U};
  const haber=fn=>{try{fn({uyarilar:uyarilar()})}catch(e){console.error('Durum dinleyicisi',e)}};
  // yarim saniyede bir: acik kalma suresi, kayit, degisiklik varsa haber
  const bak=()=>{if(!kuruldu)return;const n=Date.now();for(const q of CZ)if(!q.acik)q.den=0;else if(!q.den)q.den=n;yaz();const h=JSON.stringify(uyarilar());if(h!==sonH){sonH=h;dinleyen.forEach(haber)}};

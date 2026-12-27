@@ -1,10 +1,10 @@
 # Hane
 
-Evin içindeki akıllı eşyaların 3 boyutlu bir ev üzerinden izlenip yönetildiği web sitesi. Işıklar, ısıtma, musluklar, kapı kilidi, jakuzi ve araç şarjı hem evin üstünden hem sağdaki pencereden açılıp kapanır. Site evin dıştan görünümüyle açılır; eve tıklayınca çatı kalkar, içi görünür. Bir odaya tıklayınca içine girilir ve yürünür.
+Evin içindeki akıllı eşyaların 3 boyutlu bir ev üzerinden izlenip yönetildiği web sitesi. Işıklar, ısıtma, musluklar, kapı kilidi, jakuzi ve araç şarjı hem modelin üzerinden hem de sağdaki kontrol panelinden yönetilir. Evim sayfası evin dıştan görünümüyle açılır; eve tıklayınca çatı kalkar, içi görünür. Bir odaya tıklayınca içine girilir ve yürünür.
 
 Sayfalar: Ana sayfa (tanıtım), Evim (3 boyutlu ev), Hane Seti, İletişim ve 404. Hepsi Türkçe ve İngilizce.
 
-Web Tasarımı dersi final projesidir. Evdeki değerler örnektir, gerçek bir cihaza bağlı değildir.
+Web Tasarımının Temelleri dersi final projesidir. Evdeki değerler örnektir, gerçek bir cihaza bağlı değildir.
 
 ## Teknolojiler
 - HTML, CSS, JavaScript

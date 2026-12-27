@@ -42,7 +42,7 @@ ${dil==='tr'?`<script>if(/\\/en\\//.test(location.pathname))location.replace('/h
 <meta name="description" content="${kac(m.tanim)}">
 ${yok?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${u(dil)}">
 <link rel="alternate" hreflang="tr" href="${u('tr')}"><link rel="alternate" hreflang="en" href="${u('en')}"><link rel="alternate" hreflang="x-default" href="${u('tr')}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Hane"><meta property="og:locale" content="${dil==='tr'?'tr_TR':'en_US'}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hane"><meta property="og:locale" content="${dil==='tr'?'tr_TR':'en_GB'}">
 <meta property="og:title" content="${kac(m.baslik)}"><meta property="og:description" content="${kac(m.tanim)}"><meta property="og:url" content="${u(dil)}">
 <meta property="og:image" content="${R}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${kac(METIN[dil].ana.kapak)}">
 <meta name="twitter:card" content="summary_large_image">

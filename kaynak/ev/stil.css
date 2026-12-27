@@ -115,7 +115,7 @@ button:empty{display:none}
 .sayi button{width:44px;border-radius:50%;padding:0;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--sinir)}.sayi button svg{width:20px;height:20px}.sayi button:active{background:var(--dokun)}
 .sayi button[aria-disabled=true]{box-shadow:none;color:var(--sinir);background:var(--kapali-zemin)}
 .sayi output{font:var(--h3);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
-@media(max-width:339px){.sayi{gap:0}.sayi output{min-width:36px}}
+@media(max-width:339px){.sayi{gap:0}.sayi output{min-width:36px}.satir{gap:6px}.satir .karo{width:30px;height:30px}}
 section[data-o] h2,section[data-o] .odaB{font:inherit}
 .ust section[data-o] .liste,.ic section[data-o]:not(.secili),.ic #sahneB{display:none}
 /* evin ustundeki gorunum secilince pencere de yalniz o esyalari gosterir */
@@ -150,6 +150,8 @@ section[data-o] h2,section[data-o] .odaB{font:inherit}
  #gun{top:var(--b3);min-height:0;height:44px;right:var(--kenar)}.panel header{color:var(--beyaz);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border-radius:0}.panel header .cam{display:none}
  .odalar{bottom:var(--b3)}#ipucu{bottom:var(--b3)}.odalar:not([hidden])~#ipucu{bottom:72px}
  #ev:has(.panel.ust) #ipucu{bottom:auto!important;top:var(--b3);height:44px;padding-block:0;display:grid;align-items:center;border-radius:var(--hap)}#olcek{bottom:72px}}
+@media(min-width:600px) and (max-width:899px){ /* ipucu gunduz/gece dugmesinin yanina sigmaz */
+ #ev:has(.panel.ust) #ipucu{top:auto;bottom:72px!important}#ev:has(.panel.ust[data-mod=ev]) #ipucu{top:68px;bottom:auto!important}}
 @media(max-width:767px){ /* iki sutun ancak tablette sigar */
  .panel{display:block}
  #ozetB::before{margin-right:calc(-1*var(--kenar))}#ozetB dl{gap:var(--b3) var(--b4)}

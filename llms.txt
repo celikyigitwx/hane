@@ -1,27 +1,27 @@
 # Hane
 
-> Evini 3 boyutlu gör: ışıklar, ısıtma, musluklar, kapı kilidi ve araç şarjı tek ekranda. Web Tasarımının Temelleri dersi final projesi, 2026. Hane gerçek bir ürün değildir, evdeki değerler örnektir.
+> Işıkları, ısıtmayı, muslukları, kapı kilidini ve araç şarjını evinin üç boyutlu modelinden, tek ekranda yönet. Web Tasarımının Temelleri dersi final projesi, 2026. Hane gerçek bir ürün değildir, evde gösterilen değerler örnektir.
 
 ## Sayfalar
 
-- [Hane: 3 boyutlu akıllı ev](https://celikyigitwx.github.io/hane/): Evini 3 boyutlu gör: ışıklar, ısıtma, musluklar, kapı kilidi ve araç şarjı tek ekranda.
-- [Evim: 3 boyutlu evi yönet | Hane](https://celikyigitwx.github.io/hane/evim.html): Hane evinin içine gir: ışıkları, ısıtmayı, muslukları, kapı kilidini ve araç şarjını 3 boyutlu evin üstünden yönet.
-- [Hane Seti: evini akıllı yapan beş parça](https://celikyigitwx.github.io/hane/hane-seti.html): Merkez, akıllı priz, ampul, termostat ve sensör. Evinin kaç parçaya ihtiyacı olduğunu hesapla.
-- [İletişim: Hane’ye yaz](https://celikyigitwx.github.io/hane/iletisim.html): Hane Seti ya da kurulum hakkında soru sormak için formu doldur.
+- [Hane: Üç boyutlu akıllı ev](https://celikyigitwx.github.io/hane/): Işıkları, ısıtmayı, muslukları, kapı kilidini ve araç şarjını evinin üç boyutlu modelinden, tek ekranda yönet.
+- [Evim: Üç boyutlu kontrol paneli | Hane](https://celikyigitwx.github.io/hane/evim.html): Evin içinde dolaş; ışıkları, ısıtmayı, muslukları, kapı kilidini ve araç şarjını üç boyutlu model üzerinden yönet.
+- [Hane Seti: Evini akıllandıran beş cihaz](https://celikyigitwx.github.io/hane/hane-seti.html): Merkez ünite, akıllı priz, akıllı ampul, termostat ve sensör. Evine kaç cihaz gerektiğini üç soruda hesapla.
+- [İletişim | Hane](https://celikyigitwx.github.io/hane/iletisim.html): Hane Seti ve kurulum hakkındaki sorularını ya da siteyle ilgili görüşlerini bize yaz.
 
 ## English
 
-- [Hane: smart home in 3D](https://celikyigitwx.github.io/hane/en/): See your home in 3D: lights, heating, taps, door lock and car charging on one screen.
-- [My Home: run the 3D house | Hane](https://celikyigitwx.github.io/hane/en/my-home.html): Step inside the Hane house and run its lights, heating, taps, door lock and car charging right on the 3D model.
-- [Hane Kit: five parts for a smart home](https://celikyigitwx.github.io/hane/en/smart-home-kit.html): Hub, smart plug, bulb, thermostat and sensor. Work out how many parts your home needs.
-- [Contact: write to Hane](https://celikyigitwx.github.io/hane/en/contact.html): Fill in the form to ask about the Hane Kit or how it is set up.
+- [Hane: The smart home in 3D](https://celikyigitwx.github.io/hane/en/): Control your lights, heating, taps, door lock and car charging from a single 3D model of your home.
+- [My Home: 3D control panel | Hane](https://celikyigitwx.github.io/hane/en/my-home.html): Walk through the house and control its lights, heating, taps, door lock and car charging on a live 3D model.
+- [Hane Kit: Five devices for a smarter home](https://celikyigitwx.github.io/hane/en/smart-home-kit.html): A hub, smart plug, smart bulb, thermostat and sensor. Answer three questions to find out how many your home needs.
+- [Contact | Hane](https://celikyigitwx.github.io/hane/en/contact.html): Questions about the Hane Kit or setting it up? Feedback on the site? Get in touch.
 
 ## Sorular
 
-- Bu set satılıyor mu? Hayır. Hane bir ders projesi, parçalar bu site için tasarlandı.
-- Kiracıyım, duvarı delmem gerekir mi? Hayır. Tasarımda her parça var olan prizin, ampulün ya da petek başlığının yerine takılıyor.
-- İnternet kesilirse ne olur? Lambalar ve petekler elle çalışmaya devam eder. Bağlantı gelince ev son durumu yeniden gösterir.
-- Telefondan kullanabilir miyim? Evet. Site telefonda, tablette ve bilgisayarda aynı işi yapar.
+- Hane Seti’ni satın alabilir miyim? Hayır. Hane bir ders projesi. Cihazlar da bu site için tasarlandı.
+- Kiracıyım, duvarları delmem gerekir mi? Hayır. Ampul ve termostat eskilerinin yerine, akıllı priz de duvardaki prize takılır.
+- İnternet kesilirse ne olur? Lambaları ve petekleri elle kullanmaya devam edersin. Bağlantı geri geldiğinde model güncel durumu gösterir.
+- Telefonumdan kullanabilir miyim? Evet. Site telefonda, tablette ve bilgisayarda aynı özelliklerle çalışır.
 
 ## Kod
 
