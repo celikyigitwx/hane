@@ -1,18 +1,8 @@
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hane: 3 boyutlu akıllı ev</title>
-<meta name="description" content="Evini 3 boyutlu gör: ışıklar, ısıtma, musluklar, kapı kilidi ve araç şarjı tek ekranda.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
-<style>
-/*STIL*/</style>
-<script>
-// Arayuzun butun yazilari burada. Ingilizce icin ayni anahtarlarla ikinci bir nesne yeter; html'de data-m (metin) ve data-ma (aria-label) anahtari gosterir.
+// evin ve yonetim penceresinin Turkce yazilari. Ayni anahtarlar metin-en.js icinde Ingilizce
 window.METIN={
- hazirlaniyor:'Ev hazırlanıyor…',evim:'Evim',yolunda:'Her şey yolunda',uyariKisa:n=>n+' uyarı',uyariVar:n=>n+' uyarı var',
+ hazirlaniyor:'Ev hazırlanıyor…',yukleniyor:n=>`Ev hazırlanıyor… %${n}`,isikYak:'Işıklar yakılıyor…',
+ hata:{baslik:'Ev görüntüsü açılamadı',webgl:'Bu tarayıcı 3 boyutlu görüntüyü açamadı. Evi yönetim penceresinden kullanmaya devam edebilirsin.',indirme:'Bağlantıda bir sorun var. Evi yönetim penceresinden kullanmaya devam edebilirsin.',tekrar:'Tekrar dene',durdu:'Ev görüntüsü durdu',durduNe:'Ekran kartı görüntüyü bıraktı. Tekrar deneyince ev kaldığı yerden açılır.'},
+ evim:'Evim',yolunda:'Her şey yolunda',uyariKisa:n=>n+' uyarı',uyariVar:n=>n+' uyarı var',
  panel:'Ev yönetimi',odalar:'Odalar',tumEv:'Tüm ev',dikkat:'Dikkat',modlar:'Evin üstünde gösterilen bilgi',
  oda:{Oda:'Oda 1',Oda2:'Oda 2',Bahce:'Bahçe'},cihaz:{}, // gorunen adlar. Bos kalan oldugu gibi yazilir
  sahne:'3 boyutlu ev. Odanın içinde ok tuşlarıyla yürü, Escape ile tüm eve dön.',
@@ -40,8 +30,3 @@ window.METIN={
  kapat:'Kapat',kilitle:'Kilitle',odayaGit:(m,o)=>`${m}. ${o} bölümüne git`,isle:(m,d)=>`${d}: ${m}`,dil:'tr',
  uyari:{dakika:n=>n+' dakikadır',saat:n=>n+' saattir',acik:(a,s)=>`${a} ${s} açık`,buz:'Buzdolabı açık kaldı',mutfakMuslugu:'Mutfak musluğu'},
  suKaynadi:'Su kaynadı, ısıtıcı kendini kapattı',kuvetDoldu:'Küvet doldu, musluk kapandı',sarjDoldu:'Araba doldu, şarj kapandı',eksikEsya:'Bazı eşyalar yüklenemedi, ev eksik görünebilir'};
-</script>
-<script src="varlik/cam.js" defer></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-</head>
-<body>

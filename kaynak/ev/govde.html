@@ -1,7 +1,6 @@
-
-<main>
+<section id="ev" aria-label="{sahneAd}">
 <div id="sahne">
-<div class="logo">Hane</div>
+<!--KAPAK-->
 <div id="etler"></div><div id="noktalar"></div>
 <nav class="odalar" id="odalar" data-ma="odalar" hidden></nav>
 <div class="odalar" id="modlar" role="group" data-ma="modlar"></div>
@@ -10,9 +9,9 @@
 <button class="et" id="gun"></button>
 <div id="yuk" data-m="hazirlaniyor"></div>
 </div>
-<aside class="panel ust" id="panel" data-ma="panel">
+<div class="panel ust" id="panel" role="region" data-ma="panel">
 <section id="ozetB">
-<header><h1 id="bas" data-m="evim"></h1><p id="durum"></p></header>
+<header><h2 id="bas" data-m="evim"></h2><p id="durum"></p></header>
 <dl>
 <div><dt data-m="ortSicaklik"></dt><dd id="oIsi"></dd></div>
 <div><dt data-m="acikIsik"></dt><dd id="oIsik"></dd></div>
@@ -26,6 +25,5 @@
 <div id="odaL"></div>
 <p class="alt" id="ornek" data-m="ornek"></p>
 </div>
-</aside>
-</main>
-<script>for(const e of document.querySelectorAll('[data-m]'))e.textContent=METIN[e.dataset.m];for(const e of document.querySelectorAll('[data-ma]'))e.setAttribute('aria-label',METIN[e.dataset.ma])</script>
+</div>
+</section>

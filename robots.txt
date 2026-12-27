@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://celikyigitwx.github.io/hane/sitemap.xml

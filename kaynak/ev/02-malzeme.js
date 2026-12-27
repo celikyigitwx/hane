@@ -1,7 +1,7 @@
 // ---- yukleyici ve malzeme ----
 const harita={};for(const m of Object.values(KAYNAK.m)){const b=m.u.slice(0,m.u.lastIndexOf('/')+1);for(const[a,u]of Object.entries(m.i))harita[b+a]=u}
-const yonet=new T.LoadingManager();yonet.setURLModifier(u=>harita[decodeURI(u)]||u);yonet.onProgress=(_,a,b)=>{$('yuk').textContent=`Ev hazırlanıyor… %${Math.round(a/b*100)}`};
-const gltf=new GLTFLoader(yonet),tex=new T.TextureLoader(yonet),tx={};
+const yonet=new T.LoadingManager();yonet.setURLModifier(u=>harita[decodeURI(u)]||u);yonet.onProgress=(_,a,b)=>{$('yuk').textContent=METIN.yukleniyor(Math.round(a/b*100))};
+const dracoM=new DRACOLoader(yonet).setDecoderPath(DRACO),gltf=new GLTFLoader(yonet).setDRACOLoader(dracoM),tex=new T.TextureLoader(yonet),tx={};
 const doku=(u,srgb)=>tx[u]??=(()=>{const t=tex.load(u);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;return t})();
 const mal=(ad,renk='#fff',o={})=>{const s=KAYNAK.t[ad];return new T.MeshStandardMaterial({map:o.duz?null:doku(s.d,1),normalMap:doku(s.n),roughnessMap:s.r?doku(s.r):null,color:renk,envMapIntensity:.35,...o.ek})};
 const duz=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.8,envMapIntensity:.35,...o});

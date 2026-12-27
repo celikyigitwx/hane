@@ -19,8 +19,8 @@ const Cam=(()=>{const bos={kare(){},sec(){}};if(typeof EVSIZ!=='undefined'||!win
  const tema=()=>CAMS;
  for(const c of CZ)giydir(c.nokta,{boy:42,gor:()=>c.gor,hal:()=>riskli(c)?{koyu:true,tint:R.risk,a:.88}:c.acik&&c.tur!=='kilit'?{koyu:false,tint:c.tur==='lamba'?R.isik:R.beyaz,a:c.tur==='lamba'?.84:.86}:CAMS});
  for(const q of etB)giydir(q.b,{kis:8,gor:()=>kip==='ust'&&!giris&&!q.b.hidden,hal:()=>q.b.classList.contains('riskli')?{koyu:true,tint:R.risk,a:.88}:tema()});
- const bas=document.querySelector('.panel header'),logo=document.querySelector('.logo'),genis=matchMedia('(min-width:900px)');
- giydir(bas,{flash:0,gor:()=>genis.matches,hal:tema});giydir(logo,{flash:0,gor:()=>!genis.matches,hal:tema});giydir($('gun'),{gor:()=>true,hal:tema});
+ const bas=document.querySelector('.panel header'),genis=matchMedia('(min-width:900px)');
+ giydir(bas,{flash:0,gor:()=>genis.matches,hal:tema});giydir($('gun'),{gor:()=>true,hal:tema});
  for(const i of['modlar','odalar']){const m=document.createElement('i');m.className='mercek';$(i).prepend(m);giydir($(i),{flash:0,gor:()=>!$(i).hidden&&W>=600,hal:tema})}
  // secili sekmenin altindaki parlak hap, yeni sekmeye kayar
  const sec=()=>{for(const i of['modlar','odalar']){const m=$(i).querySelector('.mercek'),b=$(i).querySelector('[aria-pressed=true]');if(m&&b&&b.offsetWidth){m.style.width=b.offsetWidth+'px';m.style.transform='translateX('+b.offsetLeft+'px)';m.style.opacity=1}else if(m)m.style.opacity=0}};new ResizeObserver(sec).observe($('sahne'));document.fonts?.ready.then(sec);

@@ -1,0 +1,15 @@
+{
+  "name": "hane",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "3 boyutlu akilli ev sitesi. Web Tasarimi dersi final projesi.",
+  "scripts": {
+    "kur": "node arac/kur.mjs",
+    "ac": "node arac/sunucu.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "three": "0.170.0"
+  }
+}

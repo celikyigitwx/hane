@@ -1,0 +1,27 @@
+# Hane
+
+> Evini 3 boyutlu gör: ışıklar, ısıtma, musluklar, kapı kilidi ve araç şarjı tek ekranda. Web Tasarımının Temelleri dersi final projesi, 2026. Hane gerçek bir ürün değildir, evdeki değerler örnektir.
+
+## Sayfalar
+
+- [Hane: 3 boyutlu akıllı ev](https://celikyigitwx.github.io/hane/): Evini 3 boyutlu gör: ışıklar, ısıtma, musluklar, kapı kilidi ve araç şarjı tek ekranda.
+- [Hane Seti: evini akıllı yapan beş parça](https://celikyigitwx.github.io/hane/hane-seti.html): Merkez, akıllı priz, ampul, termostat ve sensör. Evinin kaç parçaya ihtiyacı olduğunu hesapla.
+- [İletişim: Hane’ye yaz](https://celikyigitwx.github.io/hane/iletisim.html): Hane Seti ya da kurulum hakkında soru sormak için formu doldur.
+
+## English
+
+- [Hane: smart home in 3D](https://celikyigitwx.github.io/hane/en/): See your home in 3D: lights, heating, taps, door lock and car charging on one screen.
+- [Hane Kit: five parts for a smart home](https://celikyigitwx.github.io/hane/en/smart-home-kit.html): Hub, smart plug, bulb, thermostat and sensor. Work out how many parts your home needs.
+- [Contact: write to Hane](https://celikyigitwx.github.io/hane/en/contact.html): Fill in the form to ask about the Hane Kit or how it is set up.
+
+## Sorular
+
+- Bu set satılıyor mu? Hayır. Hane bir ders projesi, parçalar bu site için tasarlandı.
+- Kiracıyım, duvarı delmem gerekir mi? Hayır. Tasarımda her parça var olan prizin, ampulün ya da petek başlığının yerine takılıyor.
+- İnternet kesilirse ne olur? Lambalar ve petekler elle çalışmaya devam eder. Bağlantı gelince ev son durumu yeniden gösterir.
+- Telefondan kullanabilir miyim? Evet. Site telefonda, tablette ve bilgisayarda aynı işi yapar.
+
+## Kod
+
+- [GitHub](https://github.com/celikyigitwx/hane)
+- [Kaynaklar ve lisanslar](https://github.com/celikyigitwx/hane/blob/main/KAYNAKLAR.md)

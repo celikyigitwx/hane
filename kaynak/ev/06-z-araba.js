@@ -1,10 +1,10 @@
 // ---- araba: "2025 Tesla Model Y", BloxBloger (CC BY-NC 4.0, KAYNAKLAR.md). varlik/tesla.js icinde Draco ile sikistirilmis parcalar; onu +z'ye bakar ----
 const ARABA=EV.araba,arabaHazir=(async()=>{if(typeof EVSIZ!=='undefined')return;
- try{await new Promise((r,h)=>{const s=document.createElement('script');s.src='varlik/tesla.js';s.onload=r;s.onerror=()=>h(Error('dosya yok'));document.head.append(s)});
-  const dr=new DRACOLoader(yonet);dr.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+ try{await new Promise((r,h)=>{const s=document.createElement('script');s.src=KOK+'varlik/tesla.js';s.onload=r;s.onerror=()=>h(Error('dosya yok'));document.head.append(s)});
+  const dr=dracoM;
   const boya=(renk,o)=>new T.MeshPhysicalMaterial({color:renk,roughness:.32,metalness:.25,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.1,...o}),
   MZ={govde:boya('#c3c7c9'),koyu:duz('#0b0c0e',{roughness:.45,envMapIntensity:.7}),cam:new T.MeshPhysicalMaterial({color:'#07090b',roughness:.04,metalness:.1,envMapIntensity:1.5,transparent:true,opacity:.62,depthWrite:false}),farcam:new T.MeshPhysicalMaterial({color:'#dfe6ea',roughness:.05,envMapIntensity:1.3,transparent:true,opacity:.1,depthWrite:false}),
    far:new T.MeshStandardMaterial({color:'#f4f8fb',emissive:'#eaf3ff',emissiveIntensity:1.6,roughness:.2}),stop:new T.MeshStandardMaterial({color:'#7a0705',emissive:'#e00800',emissiveIntensity:.75,roughness:.25}),ayna:duz('#cfd6da',{metalness:1,roughness:.04,envMapIntensity:1.4}),plaka:duz('#eef0ee',{roughness:.5}),jant:duz('#9da2a7',{metalness:.85,roughness:.26,envMapIntensity:1.2}),yazi:duz('#3a3d41',{metalness:.8,roughness:.25,envMapIntensity:1.1}),disk:duz('#6f7377',{metalness:.7,roughness:.4}),lastik:duz('#121314',{roughness:.94,envMapIntensity:.2}),ic:duz('#26282b',{roughness:.75,envMapIntensity:.45})};
   const g=new T.Group();await Promise.all(Object.entries(window.TESLA).map(([ad,b])=>new Promise((r,h)=>dr.parse(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer,q=>{const m=new T.Mesh(q,MZ[ad]),saydam=/cam$/.test(ad);m.castShadow=!/^(farcam|far|stop|ic|disk)$/.test(ad);m.receiveShadow=!saydam;if(ad==='govde')m.material.side=T.DoubleSide;if(saydam)SEFFAF.push(m);g.add(m);r()},h))));
-  delete window.TESLA;g.position.set(ARABA[0]+ARABA[2]/2,-.04,ARABA[1]+ARABA[3]/2);scene.add(g);dr.dispose()}
+  delete window.TESLA;g.position.set(ARABA[0]+ARABA[2]/2,-.04,ARABA[1]+ARABA[3]/2);scene.add(g)}
  catch(e){console.warn('araba atlandı',e.message);EKSIK.add('araba')}})();
