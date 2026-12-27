@@ -18,7 +18,7 @@ function benKare(d){const sx=ben.x,sz=ben.z;let ix=0,iz=0;const B=k=>tus.has(k);
  else if(ben.yol.length){const[hx,hz]=ben.yol[0],dx=hx-ben.x,dz=hz-ben.z,Q=Math.hypot(dx,dz),s=1.75*d;if(Q<=s){ben.x=hx;ben.z=hz;ben.yol.shift()}else{if(kapiYol(ben.x,ben.z,dx,dz)){ben.x+=dx/Q*s;ben.z+=dz/Q*s}if(ben.don){ben.yaw+=ac(Math.atan2(-dx,-dz),ben.yaw)*Math.min(1,4*d);ben.pitch=ye(ben.pitch,-.12,3,d)}}}
  else if(ben.son){const f=ac(ben.son[0],ben.yaw);ben.yaw+=f*Math.min(1,4*d);ben.pitch=ye(ben.pitch,ben.son[1],4,d);if(Math.abs(f)<.01)ben.son=null}
  const o=odaBul(ben.x,ben.z);if(o!==oda){oda=o;secili();isikYaz()}
- const yol=Math.min(Math.hypot(ben.x-sx,ben.z-sz),2.5*d);SAL.f=(SAL.f+yol*2*PI/1.6)%(2*PI);SAL.g=az?0:ye(SAL.g,yol>.2*d?1:0,yol>.2*d?5:7,d);const dy=-Math.cos(2*SAL.f)*.014*SAL.g,yan=Math.sin(SAL.f)*.011*SAL.g;
+ const yol=Math.min(Math.hypot(ben.x-sx,ben.z-sz),2.5*d);SAL.f=(SAL.f+yol*2*PI/1.6)%(2*PI);SAL.g=az?0:ye(SAL.g,yol>.2*d?1:0,yol>.2*d?5:7,d);const dy=-Math.cos(2*SAL.f)*.01*SAL.g,yan=Math.sin(SAL.f)*.0075*SAL.g;
  cam.position.set(ben.x+Math.cos(ben.yaw)*yan,GOZ+dy,ben.z-Math.sin(ben.yaw)*yan);cam.quaternion.setFromEuler(eu.set(ben.pitch+dy*.12,ben.yaw,-yan*.22))}
 const etB=[...$('etler').children].map(b=>({b,ad:b.dataset.o,r:ODA.find(o=>o.ad===b.dataset.o).r}));
 // duvarin arkasinda kalan esyanin simgesi gosterilmez
