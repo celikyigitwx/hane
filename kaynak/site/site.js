@@ -14,9 +14,7 @@ try{const[y,s]=JSON.parse(sessionStorage.getItem('hane-yer')||'[]');sessionStora
 // ---- oda oda gez ----
 const gez=$('.gez-ic');
 if(gez){const L=$$('.gez-liste li',gez),R=$$('.gez-resim img',gez),ac=i=>{L.forEach((l,k)=>{l.classList.toggle('secili',k===i);$('h3 button',l).setAttribute('aria-expanded',String(k===i))});R.forEach((r,k)=>{if(k===i)r.loading='eager';r.classList.toggle('secili',k===i)})};
- L.forEach((l,i)=>$('h3 button',l).onclick=()=>ac(i));
- // odaya gir: yukaridaki ev acilir ve o odaya girilir
- for(const a of $$('a[data-gir]',gez))a.addEventListener('click',e=>{e.preventDefault();$('#ev').scrollIntoView({behavior:az?'auto':'smooth',block:'start'});if(window.hazir)window.hane.odaya(a.dataset.gir);else{history.replaceState(null,'',a.hash);window.evBasla?.()}})}
+ L.forEach((l,i)=>$('h3 button',l).onclick=()=>ac(i));}
 // ---- gunduz ve aksam ----
 for(const g of $$('.gun-aksam')){const i=$('input',g),yaz=()=>g.style.setProperty('--yer',i.value+'%');i.oninput=yaz;yaz()}
 // ---- set hesabi ----

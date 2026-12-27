@@ -9,7 +9,7 @@ export const LOGO='<svg viewBox="0 0 44 26" aria-hidden="true"><path d="M1 25V14
 export const yolcu=(dil,sayfa)=>{const kok=dil==='en'?'../':'';return{kok,git:(s,d=dil)=>kok+YOL[d][s],v:f=>kok+'varlik/'+f}};
 export const resim=(y,ad,alt,{g,b,genis='100vw',boy=[],sinif='',ilk=false}={})=>`<img src="${y.v('resim/'+ad+'.webp')}"${boy.length?` srcset="${boy.map(w=>`${y.v('resim/'+ad+'-'+w+'.webp')} ${w}w`).join(', ')}, ${y.v('resim/'+ad+'.webp')} ${g}w" sizes="${genis}"`:''} width="${g}" height="${b}" alt="${kac(alt)}"${sinif&&` class="${sinif}"`}${ilk?' fetchpriority="high"':' loading="lazy" decoding="async"'}>`;
 export const dugme=(yazi,git,tur='birincil',ek='')=>`<a class="${tur}" href="${git}"${ek&&' '+ek}>${yazi}</a>`;
-const menuL=(m,y,sayfa)=>['ana','set','yaz'].map(s=>`<li><a href="${y.git(s)}"${s===sayfa?' aria-current="page"':''}>${m[s]}</a></li>`).join('');
+const menuL=(m,y,sayfa)=>['ana','ev','set','yaz'].map(s=>`<li><a href="${y.git(s)}"${s===sayfa?' aria-current="page"':''}>${m[s]}</a></li>`).join('');
 export const serit=(dil,sayfa,y)=>{const m=METIN[dil].ortak,o=dil==='tr'?'en':'tr',D=d=>d===dil?`<span aria-current="true" lang="${d}">${d.toUpperCase()}</span>`:`<a href="${y.git(sayfa,d)}" hreflang="${d}" lang="${d}" data-dil="${d}" aria-label="${m.digerDil}">${d.toUpperCase()}</a>`;
  return`<a class="atla" href="#icerik">${m.atla}</a>
 <header class="serit"><div class="kap">
@@ -25,8 +25,8 @@ export const dip=(dil,sayfa,y)=>{const m=METIN[dil].ortak;return`<footer class="
 <p class="dip-son">${m.son}</p>
 </div></footer>`};
 const ld=(dil,sayfa,m)=>{const u=ADRES+YOL[dil][sayfa].replace(/index\.html$/,''),site={'@type':'WebSite','@id':ADRES+'#site',name:'Hane',url:ADRES,inLanguage:['tr','en']},say={'@type':sayfa==='yaz'?'ContactPage':'WebPage',name:m.baslik,description:m.tanim,url:u,inLanguage:dil,isPartOf:{'@id':ADRES+'#site'}},G=[site,say];
- if(sayfa==='ana')G.push({'@type':'WebApplication',name:'Hane',url:u,description:m.tanim,applicationCategory:'LifestyleApplication',operatingSystem:'Web',browserRequirements:'WebGL 2',inLanguage:dil,image:ADRES+'varlik/resim/paylasim-'+dil+'.jpg',isAccessibleForFree:true});
- else{G.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Hane',item:ADRES+YOL[dil].ana.replace(/index\.html$/,'')},{'@type':'ListItem',position:2,name:METIN[dil].ortak[sayfa],item:u}]});
+ if(sayfa==='ev')G.push({'@type':'WebApplication',name:'Hane',url:u,description:m.tanim,applicationCategory:'LifestyleApplication',operatingSystem:'Web',browserRequirements:'WebGL 2',inLanguage:dil,image:ADRES+'varlik/resim/paylasim-'+dil+'.jpg',isAccessibleForFree:true});
+ if(sayfa!=='ana'){G.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Hane',item:ADRES+YOL[dil].ana.replace(/index\.html$/,'')},{'@type':'ListItem',position:2,name:METIN[dil].ortak[sayfa],item:u}]});
   if(sayfa==='set')G.push({'@type':'FAQPage',mainEntity:m.soru.map(([s,c])=>({'@type':'Question',name:s,acceptedAnswer:{'@type':'Answer',text:c}}))})}
  return JSON.stringify({'@context':'https://schema.org','@graph':G}).replace(/</g,'\\u003c')};
 export const bas=(dil,sayfa,y,ek='')=>{const m=METIN[dil][sayfa],u=d=>ADRES+YOL[d][sayfa].replace(/index\.html$/,''),R=ADRES+'varlik/resim/paylasim-'+dil+'.jpg',yok=sayfa==='yok';return`<!doctype html>

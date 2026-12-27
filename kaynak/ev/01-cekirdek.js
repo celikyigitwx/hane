@@ -24,5 +24,5 @@ const scene=new T.Scene();scene.background=new T.Color('#17201b');scene.environm
 const cam=new T.PerspectiveCamera(24,1,.06,420),merkez=new T.Vector3(6.75,.3,7.9);
 const kontrol=new OrbitControls(cam,tuval);Object.assign(kontrol,{enablePan:false,enableDamping:true,minPolarAngle:.15,maxPolarAngle:1.12,minDistance:12,maxDistance:145});kontrol.target.copy(merkez);
 // fare tekerlegi once sayfayi kaydirir; eve bir kez basinca yakinlastirir, fare evden cikinca yine sayfayi kaydirir
-kontrol.enableZoom=false;tuval.addEventListener('pointerdown',()=>kontrol.enableZoom=true,true);tuval.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')kontrol.enableZoom=false});
+
 

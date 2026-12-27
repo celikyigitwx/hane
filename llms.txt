@@ -5,12 +5,14 @@
 ## Sayfalar
 
 - [Hane: 3 boyutlu akıllı ev](https://celikyigitwx.github.io/hane/): Evini 3 boyutlu gör: ışıklar, ısıtma, musluklar, kapı kilidi ve araç şarjı tek ekranda.
+- [Evim: 3 boyutlu evi yönet | Hane](https://celikyigitwx.github.io/hane/evim.html): Hane evinin içine gir: ışıkları, ısıtmayı, muslukları, kapı kilidini ve araç şarjını 3 boyutlu evin üstünden yönet.
 - [Hane Seti: evini akıllı yapan beş parça](https://celikyigitwx.github.io/hane/hane-seti.html): Merkez, akıllı priz, ampul, termostat ve sensör. Evinin kaç parçaya ihtiyacı olduğunu hesapla.
 - [İletişim: Hane’ye yaz](https://celikyigitwx.github.io/hane/iletisim.html): Hane Seti ya da kurulum hakkında soru sormak için formu doldur.
 
 ## English
 
 - [Hane: smart home in 3D](https://celikyigitwx.github.io/hane/en/): See your home in 3D: lights, heating, taps, door lock and car charging on one screen.
+- [My Home: run the 3D house | Hane](https://celikyigitwx.github.io/hane/en/my-home.html): Step inside the Hane house and run its lights, heating, taps, door lock and car charging right on the 3D model.
 - [Hane Kit: five parts for a smart home](https://celikyigitwx.github.io/hane/en/smart-home-kit.html): Hub, smart plug, bulb, thermostat and sensor. Work out how many parts your home needs.
 - [Contact: write to Hane](https://celikyigitwx.github.io/hane/en/contact.html): Fill in the form to ask about the Hane Kit or how it is set up.
 

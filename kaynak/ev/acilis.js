@@ -15,11 +15,11 @@ addEventListener('error',e=>{if(e.error&&basla&&!window.hazir)window.evsizAc(/we
 let basla=false;
 window.evBasla=()=>{if(basla)return;basla=true;ev.classList.remove('bekler');ev.classList.add('acik');try{sessionStorage.setItem('hane-acik','1')}catch{}
  betik('cam.js').catch(()=>{});betik('ev.js').catch(()=>window.evsizAc('indirme'));setTimeout(()=>{if(!window.basladi)window.evsizAc('indirme')},40000)};
-// ekran karti yoksa (3B islemciyle cizilir, sayfayi kilitler) ya da veri tasarrufu aciksa genis ekranda da dokunmayi bekler
+// ekran karti yoksa (3B islemciyle cizilir, sayfayi kilitler) ya da veri tasarrufu aciksa dokunmayi bekler
 const yavas=()=>{if(navigator.connection?.saveData)return true;const ac=o=>document.createElement('canvas').getContext('webgl2',o),birak=g=>g?.getExtension('WEBGL_lose_context')?.loseContext();const hizli=ac({failIfMajorPerformanceCaveat:true});if(hizli){birak(hizli);return false}const g=ac();birak(g);return!!g};
-// genis ekranda sayfa oturunca kendiliginden, telefonda dokununca. Oda adresiyle gelen ya da evi az once acmis olan beklemez
+// sayfa oturunca ev kendiliginden acilir. Oda adresiyle gelen ya da evi az once acmis olan beklemez
 let once=false;try{once=sessionStorage.getItem('hane-acik')==='1'}catch{}
 const hemen=/^#(salon|mutfak|oda-1|oda-2|banyo|antre|bahce|park)$/.test(location.hash)||/[?&](hal|gunduz)\b/.test(location.search)||once;
-document.getElementById('evAc').onclick=()=>{window.evBasla();document.getElementById('sahne').scrollIntoView({block:'start'})};
-if(hemen)window.evBasla();else if(matchMedia('(min-width:900px)').matches){if(yavas()){ev.classList.add('bekler');return}const g=()=>(window.requestIdleCallback||(f=>setTimeout(f,200)))(()=>window.evBasla(),{timeout:1500});document.readyState==='complete'?g():addEventListener('load',g)}
+document.getElementById('evAc').onclick=()=>{window.evBasla();document.getElementById('sahne').scrollIntoView({block:'nearest'})};
+if(hemen)window.evBasla();else{if(yavas()){ev.classList.remove('acik');ev.classList.add('bekler');return}const g=()=>(window.requestIdleCallback||(f=>setTimeout(f,200)))(()=>window.evBasla(),{timeout:1500});document.readyState==='complete'?g():addEventListener('load',g)}
 })();

@@ -12,11 +12,13 @@ await Promise.all([paket(ham,'varlik/ev.js'),paket('const EVSIZ=true,'+adlar.map
 yaz('varlik/simge.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -19 64 64"><rect x="-10" y="-19" width="64" height="64" rx="14" fill="#F2F4F3"/>'+LOGO.replace(/<\/?svg[^>]*>/g,'')+'</svg>\n');
 // ---- sayfalar ----
 for(const dil of['tr','en']){globalThis.window={};(0,eval)(o(`kaynak/ev/metin-${dil}.js`));const E=window.METIN;
- for(const sayfa of['ana','set','yaz','yok']){const y=yolcu(dil,sayfa);let g,ek='',son=`<script src="${y.v('site.js')}" defer></script>`;
-  if(sayfa==='ana'){const ev=o('kaynak/ev/govde.html').replace('{sahneAd}',E.panel).replace(/ data-m="(\w+)"([^>]*)>/g,(_,k,a)=>a+'>'+E[k]).replace(/ data-ma="(\w+)"/g,(_,k)=>` aria-label="${E[k]}"`);g=S.ana(dil,y,ev);ek=`<link rel="stylesheet" href="${y.v('ev.css')}">\n`;son+=`\n<script>window.KOK='${y.kok}'</script><script src="${y.v('metin-'+dil+'.js')}" defer></script><script src="${y.v('acilis.js')}" defer></script>`}else g=S[sayfa](dil,y);
+ for(const sayfa of['ana','ev','set','yaz','yok']){const y=yolcu(dil,sayfa);let g,ek='',son=`<script src="${y.v('site.js')}" defer></script>`;
+  if(sayfa==='ev'){const ev=o('kaynak/ev/govde.html').replace('{sahneAd}',E.panel).replace(/ data-m="(\w+)"([^>]*)>/g,(_,k,a)=>a+'>'+E[k]).replace(/ data-ma="(\w+)"/g,(_,k)=>` aria-label="${E[k]}"`);g=S.ev(dil,y,ev);ek=`<link rel="stylesheet" href="${y.v('ev.css')}">\n`;g=g.replace('</main>',()=>`<script>window.KOK='${y.kok}'</script><script src="${y.v('metin-'+dil+'.js')}"></script><script src="${y.v('acilis.js')}"></script>\n</main>`)}else g=S[sayfa](dil,y);
+  // ev eskiden ana sayfadaydi: eski oda adresleri yeni yerine gider
+  if(sayfa==='ana')ek=`<script>if(/^#(salon|mutfak|oda-1|oda-2|banyo|antre|bahce|park)$/.test(location.hash)||/[?&](hal|gunduz)\\b/.test(location.search))location.replace('${y.git('ev').split('/').pop()}'+location.search+location.hash)</script>\n`;
   yaz(YOL[dil][sayfa],bas(dil,sayfa,y,ek)+`<body>\n${serit(dil,sayfa,y)}\n${g}\n${dip(dil,sayfa,y)}\n${son}\n</body>\n</html>\n`)}}
 // ---- arama motorlari ve yapay zeka aramalari ----
-const tam=(d,s)=>ADRES+YOL[d][s].replace(/index\.html$/,''),L=['ana','set','yaz'];
+const tam=(d,s)=>ADRES+YOL[d][s].replace(/index\.html$/,''),L=['ana','ev','set','yaz'];
 yaz('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+['tr','en'].flatMap(d=>L.map(s=>`<url><loc>${tam(d,s)}</loc>${['tr','en'].map(q=>`<xhtml:link rel="alternate" hreflang="${q}" href="${tam(q,s)}"/>`).join('')}</url>`)).join('\n')+'\n</urlset>\n');
 yaz('robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${ADRES}sitemap.xml\n`);
 yaz('llms.txt',`# Hane\n\n> ${METIN.tr.ana.tanim} ${METIN.tr.ortak.son}\n\n## Sayfalar\n\n${L.map(s=>`- [${METIN.tr[s].baslik}](${tam('tr',s)}): ${METIN.tr[s].tanim}`).join('\n')}\n\n## English\n\n${L.map(s=>`- [${METIN.en[s].baslik}](${tam('en',s)}): ${METIN.en[s].tanim}`).join('\n')}\n\n## Sorular\n\n${METIN.tr.set.soru.map(([s,c])=>`- ${s} ${c}`).join('\n')}\n\n## Kod\n\n- [GitHub](${DEPO})\n- [Kaynaklar ve lisanslar](${DEPO}/blob/main/KAYNAKLAR.md)\n`);

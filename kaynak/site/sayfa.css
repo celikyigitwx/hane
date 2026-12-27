@@ -75,3 +75,9 @@
 @media(max-width:599px){.parca:nth-child(n){grid-column:1/-1}.yaz form{grid-template-columns:1fr}.yaz form .birincil{justify-self:stretch}.dugmeler>*{flex:1 1 auto}.oldu{padding:var(--b5)}
  .kayip::before{background:linear-gradient(rgba(8,13,20,.86),rgba(8,13,20,.55) 60%,rgba(8,13,20,.1))}.kayip-yazi{align-self:start}}
 .kayip .ikincil{background:rgba(8,13,20,.55)}
+
+/* ana sayfanin girisi: baslik gokyuzunde, ev altta */
+.giris{position:relative;display:grid;min-height:max(600px,min(calc(100dvh - var(--serit) - 64px),58vw));background:#071226;overflow:hidden;isolation:isolate}
+.giris picture{position:absolute;inset:0;z-index:-1}.giris img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% bottom}
+.giris-yazi{padding-block:var(--b7)}.giris h1{max-width:11ch}.giris-yazi p{margin:var(--b4) 0 var(--b5);font:var(--buyuk);max-width:32ch}.giris .ikincil{background:rgba(8,13,20,.5)}
+@media(max-width:767px){.giris{min-height:min(calc(100dvh - var(--serit) - 40px),760px)}.giris img{object-position:center bottom}.giris-yazi{padding-block:var(--b6)}}

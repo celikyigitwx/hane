@@ -79,7 +79,7 @@ svg{width:22px;height:22px;fill:currentColor;flex:none;display:block}
 .dip{background:var(--ana);padding:var(--b7) 0 var(--b6);--sinir:#9AA7AE}
 .dip .izgara{row-gap:var(--b6)}
 .dip .marka{color:var(--beyaz);justify-self:start}.dip-tanit{grid-column:1/6}.dip-tanit p{margin-top:var(--b2);max-width:36ch}
-.dip nav{grid-column:7/9}.dip nav a,.dip-kaynak a{display:inline-flex;align-items:center;min-height:44px}.dip nav a{font-weight:600;text-decoration:none}.dip a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.dip nav{grid-column:7/9}.dip nav a,.dip-kaynak a{min-width:44px;display:inline-flex;align-items:center;min-height:44px}.dip nav a{font-weight:600;text-decoration:none}.dip a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .dip-kaynak{grid-column:9/13}.dip-kaynak p,.dip-son{font:var(--kucuk);color:#C9D2D6}.dip-kaynak h2{font:var(--h3);min-height:44px;display:flex;align-items:center}
 .dip-son{grid-column:1/-1;border-top:1px solid var(--cizgi);padding-top:var(--b5);max-width:none}
 @media(max-width:899px){.dip-tanit,.dip nav,.dip-kaynak{grid-column:1/-1}.dip nav ul{display:flex;flex-wrap:wrap;column-gap:var(--b5)}}
