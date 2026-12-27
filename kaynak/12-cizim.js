@@ -15,7 +15,7 @@ function benKare(d){let ix=0,iz=0;const B=k=>tus.has(k);if(B('ArrowLeft'))ben.ya
  if(ix||iz){ben.yol=[];ben.son=null;const n=Math.hypot(ix,iz),s=1.7*d/n,S=Math.sin(ben.yaw),C=Math.cos(ben.yaw),dx=(-S*iz+C*ix)*s,dz=(-C*iz-S*ix)*s;if(!kapiYol(ben.x,ben.z,dx,dz));else if(Gi[hucre(ben.x+dx,ben.z)])ben.x+=dx;if(kapiYol(ben.x,ben.z,dx,dz)&&Gi[hucre(ben.x,ben.z+dz)])ben.z+=dz}
  else if(ben.yol.length){const[hx,hz]=ben.yol[0],dx=hx-ben.x,dz=hz-ben.z,Q=Math.hypot(dx,dz),s=1.75*d;if(Q<=s){ben.x=hx;ben.z=hz;ben.yol.shift()}else{if(kapiYol(ben.x,ben.z,dx,dz)){ben.x+=dx/Q*s;ben.z+=dz/Q*s}if(ben.don){ben.yaw+=ac(Math.atan2(-dx,-dz),ben.yaw)*Math.min(1,4*d);ben.pitch=ye(ben.pitch,-.12,3,d)}}}
  else if(ben.son){const f=ac(ben.son[0],ben.yaw);ben.yaw+=f*Math.min(1,4*d);ben.pitch=ye(ben.pitch,ben.son[1],4,d);if(Math.abs(f)<.01)ben.son=null}
- const o=odaBul(ben.x,ben.z);if(o!==oda){oda=o;secili();isikYaz()}cam.position.set(ben.x,GOZ+yukseklik(ben.x,ben.z),ben.z);cam.quaternion.setFromEuler(eu.set(ben.pitch,ben.yaw,0))}
+ const o=odaBul(ben.x,ben.z);if(o!==oda){oda=o;secili();isikYaz()}cam.position.set(ben.x,GOZ,ben.z);cam.quaternion.setFromEuler(eu.set(ben.pitch,ben.yaw,0))}
 const etB=[...$('etler').children].map(b=>({b,ad:b.dataset.o,r:ODA.find(o=>o.ad===b.dataset.o).r}));
 // duvarin arkasinda kalan esyanin simgesi gosterilmez
 const gIs=new T.Ray(),gN=new T.Vector3(),gorulur=p=>{gIs.origin.copy(cam.position);gIs.direction.copy(p).sub(cam.position);const L=gIs.direction.length()-.3;gIs.direction.normalize();return!duvarK.some(b=>gIs.intersectBox(b,gN)&&gN.distanceTo(cam.position)<L)};
@@ -43,7 +43,7 @@ function adim(d){t+=d;
  {const y=!g&&!ic?LMB.filter(l=>l.acik&&!l.dis&&!/Park|Bahce/.test(l.oda)).length/10*catiK:0;M.cam.emissiveIntensity=ye(M.cam.emissiveIntensity,y*2.4,4,d);DM.cam.emissiveIntensity=ye(DM.cam.emissiveIntensity,y*1.5,4,d)}catiKare(d);BI.yer.opacity=BI.amp.emissiveIntensity/3*(g?.12:1);BI.m.visible=BI.yer.opacity>.01;katmanKare(d);
  for(const c of CZ)if(c.ciz){c.k=ye(c.k,+c.acik,c.hiz||6,d);c.ciz(c,az?0:t,d)}havuzKare();suM.uniforms.t.value=az?0:t;suM.uniforms.p.value=ye(suM.uniforms.p.value,g?.95:.3+yan*.45,4,d);
  const yarim=(sayac+=d)>.5;if(yarim){sayac=0;guncelle();Durum.bak()}Adres.kare(yarim);golgeKare(d);
- cam.updateMatrixWorld();const ust=kip==='ust'&&!giris;if(kip==='ust')for(const{b,ad,r}of etB){v.set(r[0]+r[2]/2,.6,r[1]+r[3]*(ad==='Park'?.62:ad==='Bahce'?.9:.66)).project(cam);b.k={x:(v.x+1)/2*W,y:(1-v.y)/2*H_,w:b.offsetWidth-(dar()&&b.offsetWidth?10:0),h:b.offsetHeight-(dar()?12:0)}}
+ cam.updateMatrixWorld();const ust=kip==='ust'&&!giris;if(kip==='ust')for(const{b,ad,r}of etB){v.set(r[0]+r[2]/2,.6,r[1]+r[3]*(ad==='Park'?.62:ad==='Bahce'?1.45:.66)).project(cam);b.k={x:(v.x+1)/2*W,y:(1-v.y)/2*H_,w:b.offsetWidth-(dar()&&b.offsetWidth?10:0),h:b.offsetHeight-(dar()?12:0)}}
  gorunen.length=0;for(const c of CZ){const a=ic?burada(c)&&gorulur(c.vur.center):ust&&pinli(c);if(a){v.copy(c.vur.center).project(cam);const x=(v.x+1)/2*W,y=(1-v.y)/2*H_;c.gor=v.z<1&&x>20&&x<W-20&&y>(ic?90:50)&&y<H_-(ic?90:70);if(c.gor){c.px=x;c.py=y;gorunen.push(c)}}else c.gor=false;const s=c.gor?'visible':'hidden';if(c.nokta.style.visibility!==s)c.nokta.style.visibility=s}
  ayir(kip==='ust');if(kip==='ust')for(const{b}of etB)b.style.transform=`translate(${(b.k.x-b.k.w/2).toFixed(1)}px,${(b.k.y-b.k.h/2).toFixed(1)}px)`;for(const c of gorunen)c.nokta.style.transform=`translate(${(c.px-22).toFixed(1)}px,${(c.py-22).toFixed(1)}px)`
  Cam.kare(d)}
