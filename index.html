@@ -122,6 +122,9 @@ h1{font:var(--h2);letter-spacing:-.01em}#durum{font:var(--kucuk)}
 #sahneler .karo{width:44px;height:44px;border-radius:14px}#sahneler .karo svg{width:28px;height:28px}
 #sahneler span{min-width:0;display:grid;gap:1px}#sahneler b{font:600 .9375rem/1.2rem var(--metin)}#sahneler small{font:var(--kucuk);font-size:.8125rem;color:var(--ikincil)}
 #sahneler [aria-disabled=true]{background:transparent}#sahneler [aria-disabled=true] b{color:var(--ikincil)}
+.evIsi{display:flex;align-items:center;gap:10px;min-height:68px;padding:0 10px;margin-bottom:var(--b2);background:var(--beyaz);border-radius:20px;box-shadow:0 1px 2px rgba(16,28,34,.08),inset 0 0 0 1px var(--cizgi)}
+.evIsi .karo{width:44px;height:44px;border-radius:14px}.evIsi .karo svg{width:28px;height:28px}
+.evIsi>span{flex:1;min-width:0;display:grid;gap:1px}.evIsi b{font:600 .9375rem/1.2rem var(--metin)}.evIsi small{font:var(--kucuk);font-size:.8125rem;color:var(--ikincil)}
 #sahneB{margin-bottom:var(--b5)}#sahneB .alt{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:var(--b3)}#sahneB .duz{font-size:.875rem;white-space:nowrap}
 #ornek{margin-top:var(--b3)}
 .birincil,.ikincil{min-height:48px;margin-top:var(--b2);transition:background-color .15s}
@@ -221,9 +224,10 @@ window.METIN={
  sahneler:'Tek tuşla ayarla',sahneSec:'Bütün eve birden uygulanır.',geriAl:'Geri al',geriAlindi:'Ev önceki hâline döndü',
  tekAd:{isik:n=>n?'Işıkları kapat':'Işıkları aç',panjur:n=>n?'Panjurları kapat':'Panjurları aç',alet:()=>'Aletleri kapat',hepsi:()=>'Hepsini kapat'},
  tekAlt:{isik:n=>n?n+' ışık açık':'Hepsi kapalı',panjur:(n,t)=>n===t?'Hepsi açık':n?n+' odada açık':'Hepsi kapalı',alet:n=>n?n+' alet çalışıyor':'Çalışan yok',hepsi:()=>'Isıtma, şarj hariç'},
- tekOldu:{isik:'Bütün ışıklar kapandı',isikAc:'Bütün ışıklar açıldı',panjur:'Bütün panjurlar kapandı',panjurAc:'Bütün panjurlar açıldı',alet:'Aletler kapandı',hepsi:'Işıklar, panjurlar, aletler ve su kapandı'},
+ tekOldu:{isik:'Bütün ışıklar kapandı',isikAc:'Bütün ışıklar açıldı',panjur:'Bütün panjurlar kapandı',panjurAc:'Bütün panjurlar açıldı',alet:'Aletler kapandı',hepsi:'Işıklar, panjurlar, aletler ve su kapandı',isi:n=>`Bütün odalar ${n}° olacak`},
  isik:n=>n?n+' ışık açık':'Işıklar kapalı',isikEt:n=>n?'Işık açık':'Işık kapalı',isikKisa:n=>n?n+' açık':'Kapalı',derece:n=>n+'°',yuzde:n=>'%'+n,ondalik:',',guvende:'Güvende',disari:'Dışarıda',
  kw:w=>w>=1000?(w/1000).toFixed(1).replace('.',',')+' kW':Math.round(w)+' W',
+ evIsi:'Ev sıcaklığı',evIsiAlt:(a,b)=>a===b?'Bütün odalar aynı':`Odalar ${a}–${b}°`,evIsiDus:'Bütün evin ısısını düşür',evIsiArt:'Bütün evin ısısını artır',
  isiDus:'Isıyı düşür',isiArt:'Isıyı artır',isitma:o=>o+' ısıtma',
  durum:{lamba:c=>c.acik?'Açık':'Kapalı',tv:c=>c.acik?'Film oynuyor':'Kapalı',pc:c=>c.acik?'Açık':'Kapalı',panjur:c=>c.acik?'Açık':'Kapalı',jakuzi:c=>c.acik?'Köpürüyor, 38°':'Kapalı',kapi:c=>c.acik?'Açık':'Kapalı',
   musluk:c=>c.acik?'Su akıyor':'Kapalı',kuvet:(c,d,b)=>c.acik?`Su akıyor, %${d} dolu`:b?'Boşalıyor':d>95?'Dolu, basınca boşalır':'Kapalı',
@@ -262,7 +266,7 @@ window.METIN={
 </section>
 <div class="evB" id="evB">
 <section id="uyari" hidden><h2 tabindex="-1" data-m="dikkat"></h2><ul id="uyariL"></ul></section>
-<section id="sahneB"><h2 data-m="sahneler"></h2><div id="sahneler"></div><p class="alt"><span id="sahneN"></span> <button class="duz" id="geriAl" hidden></button></p></section>
+<section id="sahneB"><h2 data-m="sahneler"></h2><div id="sahneler"></div><div class="evIsi" id="evIsi" role="group" data-ma="evIsi"></div><p class="alt"><span id="sahneN"></span> <button class="duz" id="geriAl" hidden></button></p></section>
 <div id="odaL"></div>
 <p class="alt" id="ornek" data-m="ornek"></p>
 </div>
@@ -971,10 +975,16 @@ const baslikYaz=()=>{const ic=kip!=='ust'&&oda,r=CZ.filter(riskli).length;yazi($
 // ---- tek tuslar: isiklar, panjurlar, aletler, hepsi. Dugme ne yapacagini yazar; geri al, basmadan onceki hali getirir ----
 let sahneO=null;
 const ALET=/^(tv|pc|ocak|isitici|camasir|jakuzi)$/,TEK={isik:{i:()=>'lamba',s:c=>c.tur==='lamba',cift:true},panjur:{i:v=>v?'panjur':'panjur0',s:c=>c.tur==='panjur',cift:true},alet:{i:()=>'fis',s:c=>ALET.test(c.tur)},hepsi:{i:()=>'guc',s:c=>/^(lamba|panjur|musluk|kuvet|buz)$/.test(c.tur)||ALET.test(c.tur)}};
-const sahneYaz=()=>{for(const b of $('sahneler').children){const k=b.dataset.s,L=CZ.filter(TEK[k].s),n=L.filter(c=>c.acik).length;simge(b,TEK[k].i(n));b.dataset.yan=String(n>0);yazi(b.querySelector('b'),METIN.tekAd[k](n));yazi(b.querySelector('small'),METIN.tekAlt[k](n,L.length));nit(b,'aria-disabled',String(!n&&!TEK[k].cift))}$('geriAl').hidden=!sahneO;yazi($('sahneN'),sahneO?METIN.tekOldu[sahneO.ad]:METIN.sahneSec)};
+const sahneYaz=()=>{for(const b of $('sahneler').children){const k=b.dataset.s,L=CZ.filter(TEK[k].s),n=L.filter(c=>c.acik).length;simge(b,TEK[k].i(n));b.dataset.yan=String(n>0);yazi(b.querySelector('b'),METIN.tekAd[k](n));yazi(b.querySelector('small'),METIN.tekAlt[k](n,L.length));nit(b,'aria-disabled',String(!n&&!TEK[k].cift))}$('geriAl').hidden=!sahneO;yazi($('sahneN'),sahneO?sahneO.metin:METIN.sahneSec);evIsiYaz()};
 const sahneBirak=()=>{sahneO=null};
-const sahneSec=ad=>{const L=CZ.filter(TEK[ad].s),n=L.filter(c=>c.acik).length;if(!n&&!TEK[ad].cift)return;girisBit();sahneO={ad:ad+(n?'':'Ac'),L:L.map(c=>[c,c.acik])};for(const c of L){c.oto=false;c.acik=!n;if(c.hal)c.hal[+gunduz]=c.acik}secili();guncelle();bildir(METIN.tekOldu[sahneO.ad])};
-const geriAl=()=>{const o=sahneO;if(!o)return;const icte=document.activeElement===$('geriAl');sahneO=null;for(const[c,a]of o.L){c.acik=a;if(c.hal)c.hal[+gunduz]=a}secili();guncelle();bildir(METIN.geriAlindi);if(icte)odakVer($('sahneler').firstChild)};
+const sahneSec=ad=>{const L=CZ.filter(TEK[ad].s),n=L.filter(c=>c.acik).length;if(!n&&!TEK[ad].cift)return;girisBit();sahneO={metin:METIN.tekOldu[ad+(n?'':'Ac')],L:L.map(c=>[c,c.acik])};for(const c of L){c.oto=false;c.acik=!n;if(c.hal)c.hal[+gunduz]=c.acik}secili();guncelle();bildir(sahneO.metin)};
+// ev sicakligi: butun petekler ayni dereceye gelir. Ust uste basislar tek adim sayilir, geri al odalarin eski derecelerini getirir
+const PETEK=()=>CZ.filter(c=>c.tur==='isi'),evIsi=()=>{const P=PETEK();return Math.round(P.reduce((a,c)=>a+c.hedef,0)/P.length)};
+const evIsiSec=v=>{const P=PETEK(),n=T.MathUtils.clamp(evIsi()+v,...ISI);if(P.every(c=>c.hedef===n))return;girisBit();sahneO={isi:true,metin:METIN.tekOldu.isi(n),L:sahneO?.isi?sahneO.L:P.map(c=>[c,c.hedef])};for(const c of P)c.hedef=n;guncelle();bildir(sahneO.metin)};
+const evIsiD=[[-1,'eksi',METIN.evIsiDus],[1,'arti',METIN.evIsiArt]].map(([v,i,l])=>{const b=dugme('',()=>evIsiSec(v),ikon(i));b.setAttribute('aria-label',l);return b});
+{const e=$('evIsi'),g=document.createElement('div');e.innerHTML=karo_('isi','isi')+'<span><b></b><small></small></span>';e.querySelector('b').textContent=METIN.evIsi;g.className='sayi';g.append(evIsiD[0],document.createElement('output'),evIsiD[1]);e.append(g)}
+const evIsiYaz=()=>{const H=PETEK().map(c=>c.hedef),a=Math.min(...H),b=Math.max(...H);yazi($('evIsi').querySelector('output'),METIN.derece(evIsi()));yazi($('evIsi').querySelector('small'),METIN.evIsiAlt(a,b));evIsiD.forEach((d,i)=>nit(d,'aria-disabled',String(a===b&&a===ISI[i])))};
+const geriAl=()=>{const o=sahneO;if(!o)return;const icte=document.activeElement===$('geriAl');sahneO=null;for(const[c,a]of o.L){if(o.isi){c.hedef=a;continue}c.acik=a;if(c.hal)c.hal[+gunduz]=a}secili();guncelle();bildir(METIN.geriAlindi);if(icte)odakVer($('sahneler').firstChild)};
 for(const k in TEK){const b=dugme('',()=>sahneSec(k),karo_(TEK[k].i(1),k)+'<span><b></b><small></small></span>');b.dataset.s=k;$('sahneler').append(b)}$('geriAl').onclick=geriAl;$('geriAl').textContent=METIN.geriAl;
 // Dikkat bolumu tum evde en ustte, odada o odanin esyalarindan sonra
 const uyariYer=o=>{const u=$('uyari'),s=o&&document.querySelector(`section[data-o='${o}']`);if(s){if(s.nextElementSibling!==u)s.after(u)}else if(u.previousElementSibling)$('evB').prepend(u)};
