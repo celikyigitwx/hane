@@ -34,9 +34,9 @@
 .haber .resim{grid-column:6;border-radius:0;min-height:520px;margin-left:var(--b5)}
 
 /* Hane Seti */
-.set-tanit{background:var(--kum);overflow:hidden}.set-tanit .izgara{align-items:center;min-height:520px}
-.set-tanit-yazi{grid-column:1/6;padding-block:var(--b8);position:relative;z-index:1}.set-tanit-yazi p{margin:var(--b4) 0 var(--b6);font:var(--buyuk)}
-.set-tanit-resim{grid-column:6/13;align-self:stretch;margin-right:calc(-1*var(--yan))}.set-tanit-resim img{width:100%;height:100%;object-fit:cover;object-position:left center}
+.set-tanit{position:relative;background:#CDB184;overflow:hidden}.set-tanit .izgara{position:relative;align-items:start;min-height:max(560px,38vw)}
+.set-tanit-yazi{grid-column:1/6;padding-block:var(--b8)}.set-tanit-yazi p{margin:var(--b4) 0 var(--b6);font:var(--buyuk)}
+.set-tanit-resim{position:absolute;inset:0}.set-tanit-resim img{width:100%;height:100%;object-fit:cover;object-position:right 70%}
 .dugmeler{display:flex;flex-wrap:wrap;gap:var(--b3)}
 .parcalar{row-gap:var(--b7);margin-top:var(--b7)}.parca{display:flex;flex-direction:column}.parca .resim{background:var(--kum)}.parca h3{font:var(--h2);margin-top:var(--b4)}.parca p{margin-top:var(--b2)}.parca a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;align-self:start}
 .parca:nth-child(1){grid-column:1/8}.parca:nth-child(2){grid-column:8/13}.parca:nth-child(1) .resim,.parca:nth-child(2) .resim{height:400px}
@@ -65,11 +65,11 @@
 .kayip-yazi{align-self:center;padding-block:var(--b8)}.kayip-yazi p{margin:var(--b4) 0 var(--b6);font:var(--buyuk);max-width:34ch}.kayip h1{max-width:12ch}
 
 @media(max-width:1099px){.gez-resim{grid-column:1/8}.gez-liste{grid-column:8/13}.hesap-sor{grid-column:1/7}.hesap-sonuc{grid-column:7/13}}
+@media(max-width:1099px){.set-tanit{display:flex;flex-direction:column}.set-tanit .izgara{min-height:0;order:-1}.set-tanit-yazi{grid-column:1/-1;padding-bottom:var(--b5)}.set-tanit-resim{position:static}.set-tanit-resim img{height:auto}}
 @media(max-width:899px){
- .bolum-bas,.gez-resim,.gez-liste,.set-tanit-yazi,.set-tanit-resim,.hesap-sor,.hesap-sonuc,.sorular .bolum-bas,.sorular-liste,.yaz-form,.yaz-yan{grid-column:1/-1}
+ .bolum-bas,.gez-resim,.gez-liste,.hesap-sor,.hesap-sonuc,.sorular .bolum-bas,.sorular-liste,.yaz-form,.yaz-yan{grid-column:1/-1}
  .gez-liste{margin-top:var(--b4)}.gun-aksam{aspect-ratio:4/3}
  .haber .izgara{display:block;margin-inline:0}.haber-yazi{padding:var(--b8) var(--yan) var(--b6)}.haber .resim{margin:0;min-height:0;aspect-ratio:4/3}
- .set-tanit .izgara{min-height:0}.set-tanit-yazi{padding-bottom:var(--b5)}.set-tanit-resim{margin-inline:calc(-1*var(--yan));aspect-ratio:4/3}
  .hesap-sonuc{margin-top:var(--b6)}.kurulum ol{grid-template-columns:1fr}.sorular-liste{margin-top:var(--b5)}.yaz-yan{margin-top:var(--b7)}.yaz-yan .resim{aspect-ratio:3/2}
  .parca:nth-child(1){grid-column:1/-1}.parca:nth-child(2),.parca:nth-child(n+3){grid-column:span 6}.parca:nth-child(n) .resim{height:auto;aspect-ratio:3/2}}
 @media(max-width:599px){.parca:nth-child(n){grid-column:1/-1}.yaz form{grid-template-columns:1fr}.yaz form .birincil{justify-self:stretch}.dugmeler>*{flex:1 1 auto}.oldu{padding:var(--b5)}
