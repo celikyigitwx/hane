@@ -102,7 +102,7 @@ const topM=duz('#2c211a',{roughness:1}),saksi=(x,z,r,h,m,y=0)=>{donel([[0,0],[r*
 saksi(-.12,.56,.19,.34,M.emaye);saksi(9.54,4.35,.16,.32,M.pas);saksi(3.785,8.09,.17,.3,M.emaye);saksi(4.98,.4,.19,.34,M.emaye);saksi(13.47,7.96,.19,.34,M.emaye);saksi(-.26,4.33,.15,.28,M.pas);saksi(6.36,8.16,.15,.34,M.koyu);
 // teras: iki dikdortgen saksi ve bank
 for(const x of[4.12,7.98]){yum(x,-.03,8.85,.5,.42,.5,M.koyu,.006);kutu(x+.02,.36,8.87,.46,.02,.46,topM,1)}
-{for(let i=0;i<4;i++)yum(6.3,.385,8.79+i*.107,1.4,.035,.1,M.lata,.004);for(const x of[6.42,7.5])kutu(x,-.03,8.81,.08,.41,.38,M.koyu,1)}
+{for(let i=0;i<4;i++)yum(6.3,.385,8.79+i*.107,1.4,.035,.1,M.sedir,.004);for(const x of[6.42,7.5])kutu(x,-.03,8.81,.08,.41,.38,M.koyu,1)}
 // tablolar
 const resim=(w,h,ciz)=>{const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);const x=c.getContext('2d');ciz(x,512,c.height);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({map:t,color:'#b5b0a6',roughness:.9,envMapIntensity:.2})};
 const tablo=(x,y,z,r,w,h,ciz)=>{const n=canli(ekle(new T.PlaneGeometry(w,h),resim(w,h,ciz),x,y,z));n.rotation.y=r;n.castShadow=false};

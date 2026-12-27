@@ -10,7 +10,7 @@ for(const o of dl)if(o.k==='kapi')o.o==='h'?yer(o.a,o.p,o.w,o.q-o.p,M.mese,1):ye
 kutu(-1.07,-.4,-.27,11.16,.33,8.96,M.koyu,1.8);kutu(10.09,-.4,3.73,4.02,.33,4.96,M.koyu,1.8);const[vx,vz,vw,vd]=EV.ver;
 for(let i=0;i<6;i++)for(let k=0;k<2;k++)yum(vx+i*vw/6+.004,-.09,vz+k*vd/2+.004,vw/6-.008,.06,vd/2-.008,M.tas,.006);kutu(vx+.02,-.4,vz,vw-.04,.355,vd-.02,M.koyu,1);
 // evin dibindeki isik cizgileri
-for(const[x,z,w,d]of[[-1.06,-.42,11.16,.02],[10.15,-.26,.02,3.9]])canli(kutu(x,-.07,z,w,.02,d,LD,1)).castShadow=false;
+for(const[x,z,w,d]of[[-1.06,-.42,11.16,.02],[10.21,-.26,.02,3.9]])canli(kutu(x,-.07,z,w,.02,d,LD,1)).castShadow=false;
 // park alani: beton plakalar, serit cizgileri, gece yanan kenar cizgisi
 {const[px,pz,pw,pd]=EV.park;const say=6,boy=19.15-pz;for(let i=0;i<3;i++)for(let k=0;k<say;k++)yum(px+i*pw/3+.008,-.1,pz+k*boy/say+.008,pw/3-.016,.06,boy/say-.016,M.beton,.005);kutu(px+.02,-.4,pz,pw-.04,.345,boy,M.koyu,1);for(const x of[9.85,12.5])canli(kutu(x,-.04,pz+.35,.07,.004,pd-.7,M.cizgi,1)).castShadow=false;for(const[x,z]of[[px-.034,vz+vd+.03],[px+pw+.002,pz+.06]])canli(kutu(x,-.075,z,.03,.032,19.1-z,LD,1)).castShadow=false;for(const x of[10.12,11.73])yum(x,-.04,9.98,.55,.09,.13,M.koyu,.02)} // evdeki tek cita: giris
 const TAVLED=[[.4,1.1,3.8],[6.4,.95,2.6],[.2,5.5,3.2],[4.9,5.3,.9],[7.2,7.225,.7],[8.5,7.225,.7],[7,5.395,1],[8.6,5.395,1],[10.8,5.6,2.4]];for(const[x,z,w]of TAVLED){canli(kutu(x,H-.02,z,w,.018,.05,M.koyu,1,false,tavanG));canli(kutu(x+.02,H-.024,z+.012,w-.04,.006,.026,M.led,1,false,tavanG)).castShadow=false}
