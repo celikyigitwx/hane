@@ -11,11 +11,15 @@ const saat=new T.Clock(),v=new T.Vector3(),ye=(a,b,h,d)=>a+(b-a)*(1-Math.exp(-h*
 const cIc=new T.Color('#b39a80'),cTopIc=new T.Color('#7d8560'),R=(a,b)=>[new T.Color(a),new T.Color(b)],cGok=R('#8fa9c9','#fff4e2'),cAy=R('#a9c1e8','#ffe7c4'),cArka=[new T.Color('#0b1424'),new T.Color('#9cc4dd').multiply(new T.Color('#a8b0a4'))],cTop=R('#0d1318','#4d6034');
 const gunU=new T.Vector3(17,18,13),gunB=new T.Vector3(-9,11,-12),gunD=new T.Vector3(20,11,-10); // icerideyken gunes odanin penceresinden girer
 const GECEM=[[cimM,'#97a878','#39475a'],[M.tas,M.tas.color,TARZ==='b'?'#3a3b3f':'#56555a'],[M.dis,M.dis.color,'#8d7d66'],[DM.dis,DM.dis.color,'#8d7d66'],[DM.cati,DM.cati.color,'#23272b'],[M.tepe,M.tepe.color,TARZ==='a'?'#a9a8ab':'#2a2624']].map(([m,a,b])=>({m,r:[new T.Color(b),new T.Color(a)]}));
-function benKare(d){let ix=0,iz=0;const B=k=>tus.has(k);if(B('ArrowLeft'))ben.yaw+=1.9*d;if(B('ArrowRight'))ben.yaw-=1.9*d;if(B('KeyW')||B('ArrowUp'))iz=1;if(B('KeyS')||B('ArrowDown'))iz=-1;if(B('KeyA'))ix=-1;if(B('KeyD'))ix=1;
+// adim sallanmasi: govde her adimda hafif iner kalkar, iki adimda bir saga sola kayar. Evre gidilen yola bagli, durunca soner
+const SAL={f:0,g:0};
+function benKare(d){const sx=ben.x,sz=ben.z;let ix=0,iz=0;const B=k=>tus.has(k);if(B('ArrowLeft'))ben.yaw+=1.9*d;if(B('ArrowRight'))ben.yaw-=1.9*d;if(B('KeyW')||B('ArrowUp'))iz=1;if(B('KeyS')||B('ArrowDown'))iz=-1;if(B('KeyA'))ix=-1;if(B('KeyD'))ix=1;
  if(ix||iz){ben.yol=[];ben.son=null;const n=Math.hypot(ix,iz),s=1.7*d/n,S=Math.sin(ben.yaw),C=Math.cos(ben.yaw),dx=(-S*iz+C*ix)*s,dz=(-C*iz-S*ix)*s;if(!kapiYol(ben.x,ben.z,dx,dz));else if(Gi[hucre(ben.x+dx,ben.z)])ben.x+=dx;if(kapiYol(ben.x,ben.z,dx,dz)&&Gi[hucre(ben.x,ben.z+dz)])ben.z+=dz}
  else if(ben.yol.length){const[hx,hz]=ben.yol[0],dx=hx-ben.x,dz=hz-ben.z,Q=Math.hypot(dx,dz),s=1.75*d;if(Q<=s){ben.x=hx;ben.z=hz;ben.yol.shift()}else{if(kapiYol(ben.x,ben.z,dx,dz)){ben.x+=dx/Q*s;ben.z+=dz/Q*s}if(ben.don){ben.yaw+=ac(Math.atan2(-dx,-dz),ben.yaw)*Math.min(1,4*d);ben.pitch=ye(ben.pitch,-.12,3,d)}}}
  else if(ben.son){const f=ac(ben.son[0],ben.yaw);ben.yaw+=f*Math.min(1,4*d);ben.pitch=ye(ben.pitch,ben.son[1],4,d);if(Math.abs(f)<.01)ben.son=null}
- const o=odaBul(ben.x,ben.z);if(o!==oda){oda=o;secili();isikYaz()}cam.position.set(ben.x,GOZ,ben.z);cam.quaternion.setFromEuler(eu.set(ben.pitch,ben.yaw,0))}
+ const o=odaBul(ben.x,ben.z);if(o!==oda){oda=o;secili();isikYaz()}
+ const yol=Math.min(Math.hypot(ben.x-sx,ben.z-sz),2.5*d);SAL.f=(SAL.f+yol*2*PI/1.6)%(2*PI);SAL.g=az?0:ye(SAL.g,yol>.2*d?1:0,yol>.2*d?5:7,d);const dy=-Math.cos(2*SAL.f)*.014*SAL.g,yan=Math.sin(SAL.f)*.011*SAL.g;
+ cam.position.set(ben.x+Math.cos(ben.yaw)*yan,GOZ+dy,ben.z-Math.sin(ben.yaw)*yan);cam.quaternion.setFromEuler(eu.set(ben.pitch+dy*.12,ben.yaw,-yan*.22))}
 const etB=[...$('etler').children].map(b=>({b,ad:b.dataset.o,r:ODA.find(o=>o.ad===b.dataset.o).r}));
 // duvarin arkasinda kalan esyanin simgesi gosterilmez
 const gIs=new T.Ray(),gN=new T.Vector3(),gorulur=p=>{gIs.origin.copy(cam.position);gIs.direction.copy(p).sub(cam.position);const L=gIs.direction.length()-.3;gIs.direction.normalize();return!duvarK.some(b=>gIs.intersectBox(b,gN)&&gN.distanceTo(cam.position)<L)};
@@ -36,7 +40,7 @@ function kare(an=0){if(an-sonK<HIZ.ara)return;sonK=an;const d=Math.min(saat.getD
 function adim(d){t+=d;
  const ic=kip==='ic',ev=ic&&oda!=='Bahce',g=+gunduz,pk=ev&&g?CZ.find(c=>c.tur==='panjur'&&c.oda===oda)?.k??1:1;kapiKapat();
  if(giris){giris.t=Math.min(1,giris.t+d/2.8);const k=1-giris.t,e=k*k*k;girisYer(ustU()+(giris.u-ustU())*e,giris.k*e);if(giris.t===1)girisBit()}else if(kip==='ust')donus?donusKare(d):kontrol.update();else if(gecis){const G=gecis;G.t=Math.min(1,G.t+d/1.7);const k=G.t*G.t*(3-2*G.t);cam.position.lerpVectors(G.p0,G.p,k);cam.quaternion.slerpQuaternions(G.q0,G.q,k);cam.fov=G.f0+(G.fov-G.f0)*k;cam.updateProjectionMatrix();if(G.t===1){gecis=null;G.bit()}}else if(ic)benKare(d);
- for(const l of LMB){l.l.intensity=ye(l.l.intensity,l.acik?l.tam*(g?.22:1)*(ic?1:1+.9*catiK):0,7,d);for(const m of l.amp)m.emissiveIntensity=ye(m.emissiveIntensity,l.acik?(m.side===T.DoubleSide?(g?.35:.5):3):0,7,d)}
+ for(const l of LMB){for(const q of[l,...l.ek])q.l.intensity=ye(q.l.intensity,l.acik?q.tam*(g?.22:1)*(ic?1:1+.9*catiK):0,7,d);for(const m of l.amp)m.emissiveIntensity=ye(m.emissiveIntensity,l.acik?(m.side===T.DoubleSide?(g?.35:.5):3):0,7,d)}
  const LO=LMB.filter(l=>l.oda===oda&&!l.dis&&l.amp.length),yan=ic?LO.filter(l=>l.acik).length/Math.max(1,LO.length):0,or=ODA.find(o=>o.ad===oda)?.r;if(or)ortam.position.set(or[0]+or[2]/2,1.5,or[1]+or[3]/2);ortam.intensity=ye(ortam.intensity,ic?yan*(/Salon|Banyo/.test(oda)?3.2:2.1)+g*({Salon:6,Banyo:5.7,Mutfak:3.8}[oda]||2.2)*(.12+.88*pk):0,5,d);ortam.color.set(g&&!yan?'#fff4e6':'#ffcf9f');
  gok.intensity=ye(gok.intensity,ev?(g?.3+1.3*pk:.34):g?.85:.5+.35*catiK,3,d);gok.color.lerp(ev&&!g?cIc:cGok[g],.08);ay.intensity=ye(ay.intensity,g?(ev?6.2:3.4):.75,3,d);ay.color.lerp(cAy[g],.05);ay.position.lerp(g&&ev?(/Oda|Banyo/.test(oda)?gunD:gunB):gunU,.12);scene.background.lerp(cArka[g],.05);toprakM.color.lerp(ic&&g?cTopIc:cTop[g],.08);for(const q of GECEM)q.m.color.lerp(q.r[g],.06);scene.environmentIntensity=ye(scene.environmentIntensity,g?.14+.36*pk:ev?.2:.5,3,d);
  isaret.material.opacity=ben.yol.length&&!ben.don?.9:ye(isaret.material.opacity,0,5,d);

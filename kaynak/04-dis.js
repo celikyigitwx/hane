@@ -118,7 +118,7 @@ const BI={amp:new T.MeshStandardMaterial({color:'#fff1d8',emissive:'#ffc27a',emi
 const ufukD=[orman(true,1),orman(false,1)],ufuk=(()=>{const g=new T.CylinderGeometry(88,88,30,72,1,true),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setX(i,u.getX(i)*4);for(const o of ufukD)o.wrapS=T.RepeatWrapping;const m=new T.Mesh(g,ormanM.clone());m.position.set(7,11.5,6);scene.add(m);SEFFAF.push(m);return m})();
 // gunduz ile gece arasinda yumusak gecen dis malzemeler
 const GKR=(a,b)=>[new T.Color(a),new T.Color(b)],LK=GKR('#fff6e8','#55524d'),GB=[0,new T.Color('#9cc4dd').multiply(new T.Color('#d9dcd6'))],GU=GKR('#ffffff','#d9dcd6'),GY=GKR('#8794a0','#ffffff'),GO=GKR('#b2bdb6','#ffffff'),gunKare=d=>{const g=+gunduz,q=1-Math.exp(-4*d),ic=kip==='ic';
- for(const m of[yaprakM,cekM])m.color.lerp(GY[g],q);otM.color.lerp(GO[g],q);for(const m of[LD,DM.led]){m.emissiveIntensity+=((g?0:2.2)-m.emissiveIntensity)*q;m.color.lerp(LK[g],q)}toprakM.emissiveMap??=toprakM.map;toprakM.emissiveIntensity+=((g?0:1)-toprakM.emissiveIntensity)*q;BI.yer.color.setScalar(g?1.5:11);
+ for(const m of[yaprakM,cekM])m.color.lerp(GY[g],q);otM.color.lerp(GO[g],q);for(const[m,ad]of[[LD,'Bahçe ışıkları'],[DM.led,'Veranda lambası']]){const s=g||!CZ.find(c=>c.ad===ad).acik?1:0;m.emissiveIntensity+=((s?0:2.2)-m.emissiveIntensity)*q;m.color.lerp(LK[s],q)}toprakM.emissiveMap??=toprakM.map;toprakM.emissiveIntensity+=((g?0:1)-toprakM.emissiveIntensity)*q;BI.yer.color.setScalar(g?1.5:11);
  const u=ufuk.material;u.map=ufukD[g];u.color.copy(GU[g]);if(g&&!ic)scene.background.copy(GB[1]);
  const cam_=g&&!ic&&catiK>.5;M.cam.opacity+=((cam_?.42:.1)-M.cam.opacity)*q;M.cam.roughness=cam_?.07:.35;M.cam.envMapIntensity=cam_?1.1:.3};
 // ---- cati: 1 kapali, 0 acik. Yatay bir kesit yukaridan asagi iner ----

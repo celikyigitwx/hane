@@ -1,7 +1,7 @@
 // ---- isiklar: her biri akilli lamba ----
 const gok=new T.HemisphereLight('#8fa9c9','#4a3524',.35),ay=new T.DirectionalLight('#a9c1e8',.7);ay.position.set(17,18,13);ay.target.position.copy(merkez);ay.castShadow=true;ay.shadow.mapSize.set(3072,3072);Object.assign(ay.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:2,far:55});ay.shadow.bias=-.0005;ay.shadow.normalBias=.03;ay.shadow.radius=4;scene.add(gok,ay,ay.target);
 const LMB=[],SANAL=[];const sanal=(c,x,y,z,m,oda)=>{const l={intensity:0,color:new T.Color(c),position:new T.Vector3(x,y,z),distance:m,castShadow:false,oda};SANAL.push(l);return l};
-const lamba=(ad,oda,x,y,z,g,amp,o={})=>{const l=o.golge===false?sanal(o.c||'#ffd9b3',x,y,z,o.m||8,oda):new T.PointLight(o.c||'#ffd9b3',g,o.m||8,1.6);if(l.isLight){l.position.set(x,y,z);l.castShadow=true;l.shadow.mapSize.set(512,512);l.shadow.bias=-.004;l.shadow.normalBias=.018;l.shadow.radius=5;l.shadow.camera.near=.1;scene.add(l)}const cz={tur:'lamba',ad,oda:oda==='Veranda'?'Antre':oda,dis:oda==='Veranda',l,tam:g,amp,acik:true,hal:[true,false],vur:new T.Sphere(new T.Vector3(x,o.vy??y,z),o.r||.26)};LMB.push(cz);CZ.push(cz)};
+const lamba=(ad,oda,x,y,z,g,amp,o={})=>{const l=o.golge===false?sanal(o.c||'#ffd9b3',x,y,z,o.m||8,oda):new T.PointLight(o.c||'#ffd9b3',g,o.m||8,1.6);if(l.isLight){l.position.set(x,y,z);l.castShadow=true;l.shadow.mapSize.set(512,512);l.shadow.bias=-.004;l.shadow.normalBias=.018;l.shadow.radius=5;l.shadow.camera.near=.1;scene.add(l)}const cz={tur:'lamba',ad,oda:oda==='Veranda'?'Antre':oda,dis:oda==='Veranda',l,tam:g,ek:o.ek||[],vur2:o.vur2,amp,acik:true,hal:[true,false],vur:new T.Sphere(new T.Vector3(x,o.vy??y,z),o.r||.26)};LMB.push(cz);CZ.push(cz)};
 const kumas=()=>new T.MeshStandardMaterial({color:'#efe2cf',emissive:'#ffc488',emissiveIntensity:1,roughness:1,side:T.DoubleSide});
 const ampul=(x,y,z,r=.035)=>{const m=new T.MeshStandardMaterial({color:'#fff1d8',emissive:'#ffc27a',emissiveIntensity:3});const n=canli(ekle(new T.SphereGeometry(r,16,12),m,x,y,z));n.castShadow=false;return m};
 const opal=(x,y,z,r)=>{const m=kumas();m.color.set('#fff6ea');const n=canli(ekle(new T.SphereGeometry(r,32,24),m,x,y,z));n.castShadow=false;return m};
@@ -20,5 +20,6 @@ lamba('Banyo lambası','Banyo',8.2,2.42,7.25,9,[tavanL(8.2,7.25,.2)],{vy:2.45,r:
 
 lamba('Tavan lambası','Oda2',12,2.42,6.4,10,[tavanL(12,6.4,.22)],{r:.3});
 lamba('Koridor lambası','Antre',8.3,2.3,5.42,6,[tavanL(8.3,5.42,.15)],{golge:false,m:4.5,r:.3});
-{yum(13.42,1.86,8.755,.1,.22,.07,M.koyu,.004);const m=ampul(13.47,1.85,8.79,.026);lamba('Park lambası','Bahce',13.47,1.8,9.15,6,[m],{golge:false,m:8,r:.3})}
-lamba('Bahçe ışıkları','Bahce',4.74,.35,12.2,7,[BI.amp],{golge:false,m:6,r:.3,vy:.1});
+// park yerinin duvar lambasi da bahce isiklarindan: tek dugmeyle yanar. ek: ayni cihaza bagli obur isiklar
+{yum(13.42,1.86,8.755,.1,.22,.07,M.koyu,.004);const m=ampul(13.47,1.85,8.79,.026),l=sanal('#ffd9b3',13.47,1.8,9.15,8,'Bahce');
+ lamba('Bahçe ışıkları','Bahce',4.74,.35,12.2,7,[BI.amp,m],{golge:false,m:6,r:.3,vy:.1,ek:[{l,tam:6}],vur2:new T.Sphere(new T.Vector3(13.47,1.8,8.85),.3)})}
