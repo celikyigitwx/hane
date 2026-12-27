@@ -160,6 +160,8 @@ section[data-o] h2,section[data-o] .odaB{font:inherit}
 .temiz :is(.panel header,.logo,#gun,.odalar,#ipucu,.et,#olcek,.nokta){display:none!important}
 
 @media(max-width:1099px){:root{--icerik:340px}}
+@media(min-width:600px) and (max-width:1279px){#odalar button{padding:0 7px;font-size:.875rem}} /* sekiz oda adi dar pencerede de tam sigar */
+@media(min-width:900px) and (max-width:959px){#odalar button{padding:0 4px}}
 /* dar pencerede simge ustte, yazi altta: uzun adlar tek satirda kalir */
 @media(max-width:1099px){#sahneler button{flex-direction:column;align-items:flex-start;gap:10px;padding:12px}#sahneler .karo{width:38px;height:38px;border-radius:12px}#sahneler .karo svg{width:24px;height:24px}}
 /* pencere evin altinda */
@@ -181,7 +183,7 @@ section[data-o] h2,section[data-o] .odaB{font:inherit}
  #gun{font:var(--kucuk);font-weight:600;padding:0 14px 0 12px}
  #etler .et{font:var(--kucuk);font-weight:600;padding:0 9px;gap:5px}#etler .et:not(.riskli) i:not([style*=background]){display:none}#etler svg{width:14px;height:14px}
  #sahne:has(#olcek:not([hidden])) #etler .et:not(.riskli) b{display:none}#etler i[style*=background]{width:12px;height:12px;margin:0}#etler i[style*=background] svg{display:none}
- .odalar{left:var(--b2);right:var(--b2);bottom:var(--b2);transform:none;max-width:none;overflow-x:auto;scrollbar-width:none}.odalar .cam{display:none}.odalar button{flex:1 0 auto;min-width:44px;min-height:44px;padding:0 10px;font:var(--kucuk);font-weight:600}.odalar button:focus-visible{outline-offset:-5px;box-shadow:none;outline-color:var(--isik)}
+ .odalar{left:var(--b2);right:var(--b2);bottom:var(--b2);transform:none;max-width:none;overflow-x:auto;scrollbar-width:none}.odalar .cam{display:none}#sahne .odalar[data-cam]{background:var(--cz);-webkit-backdrop-filter:blur(6px) saturate(1.3);backdrop-filter:blur(6px) saturate(1.3);box-shadow:inset 0 0 0 1px var(--ck)}.odalar button{flex:1 0 auto;min-width:44px;min-height:44px;padding:0 10px;font:var(--kucuk);font-weight:600}.odalar button:focus-visible{outline-offset:-5px;box-shadow:none;outline-color:var(--isik)}
  main:has(.panel.ust:not([data-mod=ev])) #ipucu{top:auto;bottom:70px!important;height:auto;padding-block:var(--b2)}main:has(.panel.ust[data-mod=ev]) #ipucu{top:62px;height:28px;padding-inline:var(--b3)}main:has(.panel[data-mod=dis]) #etler .et:not(.riskli) span{display:none}#ipucu{font:var(--kucuk)}.odalar:not([hidden])~#ipucu{bottom:70px}#olcek{top:62px;bottom:auto;left:20px;height:28px;padding-block:0}#sahne:has(#olcek:not([hidden])) #ipucu{display:none}#ipucu{max-width:calc(100% - var(--b6))}}
 /* 3B acilamadi: pencere tek basina calisir, bos kamera karesi yerine ad ve aciklama */
 .evsiz #gun{display:none}@media(min-width:900px){.evsiz .logo{color:var(--beyaz)}.evsiz .logo::after{display:none}}.evsiz .panel header{position:static;height:auto;padding:0;background:none;color:var(--beyaz);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;grid-area:1/1}.evsiz #ozetB dl{grid-area:2/1;margin-top:var(--b3)}.evsiz #ozetB::before{grid-area:1/1/3/-1}
