@@ -1,4 +1,4 @@
-// Hane Seti'nin beş parcasi: site resimlerini ureten sahne. Sitede calismaz, yalniz resim cekmek icin (arac/set-cek.mjs)
+// Hane Seti'nin beş parcasi: site resimlerini ureten sahne. Sitede calismaz, yalniz resim cekmek icin: esbuild ile paketlenir, window.setCek ile kare kare cekilir
 import*as T from'three';import{RoomEnvironment}from'three/addons/environments/RoomEnvironment.js';import{RoundedBoxGeometry}from'three/addons/geometries/RoundedBoxGeometry.js';import{FullScreenQuad}from'three/addons/postprocessing/Pass.js';
 const r=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.body.append(r.domElement);
 const S=new T.Scene();S.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.05).texture;S.environmentIntensity=.25;

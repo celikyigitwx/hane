@@ -17,7 +17,7 @@ const Cam=(()=>{const bos={kare(){},sec(){}};if(typeof EVSIZ!=='undefined'||!win
     refraction:{paint(b){b.fillStyle='#223';b.fillRect(0,0,W2,H2);b.drawImage(kare_,sR.left-x,sR.top-y,sR.width,sR.height)},refract:44,magnify:0,dispersion:.12,blurCenter:.35,blurEdge:2.2,frost:0,blur:f.frost},screenX:r.left+r.width/2,screenY:r.top+r.height/2,scale:1}};
   v.gor=o.gor;v.hal=o.hal;v.son='';V.push(v);E.add(v);return v};
  const tema=()=>CAMS;
- for(const c of CZ)giydir(c.nokta,{boy:42,gor:()=>c.gor,hal:()=>riskli(c)?{koyu:true,tint:R.risk,a:.88}:c.acik&&c.tur!=='kilit'?{koyu:false,tint:c.tur==='lamba'?R.isik:R.beyaz,a:c.tur==='lamba'?.84:.86}:CAMS});
+ for(const c of CZ)giydir(c.nokta,{boy:42,gor:()=>c.gor&&!giris,hal:()=>riskli(c)?{koyu:true,tint:R.risk,a:.88}:c.acik&&c.tur!=='kilit'?{koyu:false,tint:c.tur==='lamba'?R.isik:R.beyaz,a:c.tur==='lamba'?.84:.86}:CAMS});
  for(const q of etB)giydir(q.b,{kis:8,gor:()=>kip==='ust'&&!giris&&!q.b.hidden,hal:()=>q.b.classList.contains('riskli')?{koyu:true,tint:R.risk,a:.88}:tema()});
  const bas=document.querySelector('.panel header'),genis=matchMedia('(min-width:900px)');
  giydir(bas,{flash:0,gor:()=>genis.matches,hal:tema});giydir($('gun'),{gor:()=>true,hal:tema});

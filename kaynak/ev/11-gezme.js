@@ -6,7 +6,7 @@ const durumu=c=>METIN.durum[c.tur]?.(c,Math.round(tub.dolu*100),tub.bosal)??c.no
 const odakVer=e=>e?.focus?.({preventScroll:true}),odakYok=()=>{const a=document.activeElement;return!a||a===document.body||a.checkVisibility?.({visibilityProperty:true})===false};
 // ---- gezme ----
 const GOZ=1.58,BAK={Salon:[4.95,4.2,2.0,.75,1.1],Mutfak:[3.85,5.3,.5,1.05,6.9],Oda:[5.97,4.35,7.47,1,1.75],Banyo:[7.1,6.62,8.75,.95,7.95],Oda2:[10.85,7.45,12.75,.95,5],Antre:[5.3,5.15,5.85,1.1,8.3],Bahce:[12.9,17.6,6,.4,10]};
-let gunduz=new URLSearchParams(location.search).has('gunduz'),kip='ust',mod=HAL?.mod||'dis',oda=null,ben={x:0,z:0,yaw:0,pitch:0,yol:[],son:null},gecis=null,ustPos=null;
+let gunduz=new URLSearchParams(location.search).has('gunduz')||(()=>{try{return!HAL&&JSON.parse(localStorage.getItem('hane-durum')).gunduz===true}catch{return false}})(),kip='ust',mod=HAL?.mod||'dis',oda=null,ben={x:0,z:0,yaw:0,pitch:0,yol:[],son:null},gecis=null,ustPos=null;
 // her lambanin gece ve gunduz durumu ayri: hal=[gece,gunduz], gunduz hepsi kapali baslar
 const gorunum=g=>{for(const l of LMB){l.hal[+gunduz]=l.acik;l.acik=l.hal[+g]}gunduz=g;gunYaz()};for(const l of LMB)l.acik=l.hal[+gunduz];
 const aciBul=(x,z,hx,hy,hz)=>[Math.atan2(-(hx-x),-(hz-z)),Math.atan2(hy-GOZ,Math.hypot(hx-x,hz-z))];

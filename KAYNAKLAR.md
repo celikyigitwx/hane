@@ -1,9 +1,9 @@
 # Kaynaklar
 
-Modeller ve dokular sayfa açılırken adresinden yüklenir; diske indirilmedi. Yalnız araba `varlik/tesla.js` içinde sitenin kendisiyle gelir. 
+Modeller `varlik/model/`, dokular `varlik/doku/` içinde küçültülmüş halleriyle durur. Araba `varlik/tesla.js` içindedir. Sayfa diskten çift tıklanarak açılırsa modeller asıl adreslerinden yüklenir.
 
-- **Amazon Berkeley Objects (ABO)**, Amazon.com. Lisans: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . Kaynak: https://amazon-berkeley-objects.s3.amazonaws.com/index.html . Atıf zorunlu. Veri setini hazırlayanlar: Collins ve ark., "ABO: Dataset and Benchmarks for Real-World 3D Object Understanding", CVPR 2022 (tam yazar listesi kaynak sayfasında). Değişiklik: ölçek ve yön ayarlandı, büyük dokular ekranda 1024 piksele küçültüldü, bazı malzemeler sadeleştirildi; bazı koltuk ve halıların rengi değiştirildi. Ürün ve marka adı sayfada gösterilmez, yalnız burada yazılır.
-- **Poly Haven**, CC0. Atıf zorunlu değil.
+- **Amazon Berkeley Objects (ABO)**, Amazon.com. Lisans: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . Kaynak: https://amazon-berkeley-objects.s3.amazonaws.com/index.html . Atıf zorunlu. Veri setini hazırlayanlar: Collins ve ark., "ABO: Dataset and Benchmarks for Real-World 3D Object Understanding", CVPR 2022 (tam yazar listesi kaynak sayfasında). Değişiklik: ölçek ve yön ayarlandı, dokular küçültülüp WebP yapıldı, geometri Draco ile sıkıştırıldı, bazı malzemeler sadeleştirildi; bazı koltuk ve halıların rengi değiştirildi. Ürün ve marka adı sayfada gösterilmez, yalnız burada yazılır.
+- **Poly Haven**, CC0. Atıf zorunlu değil. Dokular ve modeller küçültülüp sıkıştırıldı.
 
 - **Araba: 2025 Tesla Model Y**, BloxBloger. Lisans: CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/ . Kaynak: https://sketchfab.com/3d-models/2025-tesla-model-y-619601e7800d418da5922c4fa7833f74 . Atıf zorunlu, ticari kullanım yok (bu proje ders ödevidir). Değişiklik: parçalar malzemeye göre birleştirildi, üçgen sayısı azaltıldı, Draco ile sıkıştırıldı, malzemeler ve boya rengi yeniden yapıldı. Tesla adı ve modeli sahibinindir; sitenin Tesla ile bağlantısı yoktur.
 
@@ -34,9 +34,11 @@ Modeller ve dokular sayfa açılırken adresinden yüklenir; diske indirilmedi. 
 
 Evin dışı (çatı, cephe, jakuzi, teras, ağaçlar, çit, sokak) bu proje için kodla modellendi, hazır model değildir. Verandadaki saksı bitkileri yukarıdaki shrub_02 modelidir.
 
+Sayfalardaki bütün resimler (`varlik/resim/`) bu evden ve Hane Seti sahnesinden (`kaynak/set/set.js`) çekildi. Hane Seti'nin beş parçası bu proje için kodla modellendi; rafın ahşabı walnut_veneer dokusudur.
+
 ## Kod, simge ve yazı tipleri
 - Three.js 0.170, MIT, https://threejs.org
-- **Cam düğmeler: Liquid Glass UI**, Bilal Abdullah Gürsen, MIT, https://github.com/bilalgursen/liquid-glass . Motorun iki dosyası `arac/cam/` içinde birebir durur, değiştirilmedi; esbuild ile `varlik/cam.js` olarak paketlendi. Buzlu yüzey: Glass HQ, unzoid, ktiays, MIT. Lisans metni: `arac/cam/LICENSE`. Motoru sahneye bağlayan kod (`kaynak/12-dcam.js`) bu projeye aittir.
-- **Simgeler:** iki katmanlı cihaz simgeleri bu proje için çizildi (`kaynak/11-a-simge.js`). Yalnız ay, ok, artı ve eksi Phosphor Icons 2.1.1 setindendir, MIT, https://phosphoricons.com .
+- **Cam düğmeler: Liquid Glass UI**, Bilal Abdullah Gürsen, MIT, https://github.com/bilalgursen/liquid-glass . Motorun iki dosyası `arac/cam/` içinde birebir durur, değiştirilmedi; esbuild ile `varlik/cam.js` olarak paketlendi. Buzlu yüzey: Glass HQ, unzoid, ktiays, MIT. Lisans metni: `arac/cam/LICENSE`. Motoru sahneye bağlayan kod (`kaynak/ev/12-dcam.js`) bu projeye aittir.
+- **Simgeler:** iki katmanlı cihaz simgeleri bu proje için çizildi (`kaynak/ev/11-a-simge.js`). Yalnız ay, ok, artı ve eksi Phosphor Icons 2.1.1 setindendir, MIT, https://phosphoricons.com .
 - Familjen Grotesk ve Figtree, SIL Open Font License, Google Fonts
 

@@ -171,7 +171,7 @@ body.giris :is(#etler,#noktalar,#olcek,#ipucu,.odalar){opacity:0!important}#etle
 #ev{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--b5) + var(--icerik) + var(--kenar));height:max(560px,calc(100dvh - var(--serit) - 88px))}
 #sahneler{min-height:144px}
 /* acilis resmi: 3 boyutlu ev hazir olana kadar durur, sonra evin kendisine doner */
-#kapak,#kapak img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#kapak{pointer-events:none;transition:opacity .8s,visibility 0s .8s}#ev.cizili #kapak{opacity:0;visibility:hidden}
+#kapak,#kapak img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#kapak{display:block;pointer-events:none;transition:opacity .8s,visibility 0s .8s}#ev.cizili #kapak{opacity:0;visibility:hidden}
 #tanit{position:absolute;left:var(--kenar);top:var(--b7);z-index:8;max-width:min(560px,calc(100% - var(--kenar) - 24px));color:var(--beyaz);text-shadow:0 2px 18px rgba(6,12,18,.55);transition:opacity .7s,translate .9s var(--yumusak),visibility 0s .9s}
 #tanit p{margin-top:var(--b3);font:var(--buyuk)}#tanit .birincil{margin-top:var(--b5)}#ev.yakin #tanit{opacity:0;translate:0 -24px;visibility:hidden}
 #ev:not(.hazir) :is(.panel header,#gun,.odalar,#ipucu,#olcek,#etler,#noktalar){opacity:0;visibility:hidden!important}#ev :is(.panel header,#gun,.odalar){transition:opacity .6s}
@@ -183,3 +183,4 @@ body.giris :is(#etler,#noktalar,#olcek,#ipucu,.odalar){opacity:0!important}#etle
  #ev:not(.acik) #kapak{position:relative;height:min(54dvh,480px);min-height:300px}#ev:not(.acik) #yuk{display:none}
  #ev:not(.acik) #tanit{position:static;max-width:none;padding:var(--b5) var(--yan) var(--b6);color:var(--murekkep);text-shadow:none}#ev.acik #tanit{display:none}#ev:not(.acik) #tanit .birincil{background:var(--ana);color:var(--beyaz)}}
 @media(max-width:599px){#ev:not(.acik) #tanit .birincil{width:100%}}
+#ev.hazir #yuk:not(.hata){visibility:hidden}
