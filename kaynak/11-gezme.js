@@ -5,7 +5,7 @@ const durumu=c=>METIN.durum[c.tur]?.(c,Math.round(tub.dolu*100),tub.bosal)??c.no
 // gizlenen dugmedeki odak kaybolmasin
 const odakVer=e=>e?.focus?.({preventScroll:true}),odakYok=()=>{const a=document.activeElement;return!a||a===document.body||a.checkVisibility?.({visibilityProperty:true})===false};
 // ---- gezme ----
-const GOZ=1.58,BAK={Salon:[4.95,4.2,2.0,.75,1.1],Mutfak:[3.85,5.3,.5,1.05,6.9],Oda:[5.97,4.35,7.47,1,1.75],Banyo:[7.1,6.62,8.75,.95,7.95],Oda2:[10.85,7.45,12.75,.95,5],Park:[13.35,16.9,11.75,.72,12.1],Antre:[5.3,5.15,5.85,1.1,8.3],Bahce:[3.7,9.2,.2,-.2,11.3]};
+const GOZ=1.58,BAK={Salon:[4.95,4.2,2.0,.75,1.1],Mutfak:[3.85,5.3,.5,1.05,6.9],Oda:[5.97,4.35,7.47,1,1.75],Banyo:[7.1,6.62,8.75,.95,7.95],Oda2:[10.85,7.45,12.75,.95,5],Antre:[5.3,5.15,5.85,1.1,8.3],Bahce:[12.9,17.6,6,.4,10]};
 let gunduz=new URLSearchParams(location.search).has('gunduz'),kip='ust',mod=HAL?.mod||'dis',oda=null,ben={x:0,z:0,yaw:0,pitch:0,yol:[],son:null},gecis=null,ustPos=null;
 // her lambanin gece ve gunduz durumu ayri: hal=[gece,gunduz], gunduz hepsi kapali baslar
 const gorunum=g=>{for(const l of LMB){l.hal[+gunduz]=l.acik;l.acik=l.hal[+g]}gunduz=g;gunYaz()};for(const l of LMB)l.acik=l.hal[+gunduz];
@@ -30,7 +30,7 @@ const MODLAR=['dis','ev','isik','isi','enerji','guven'],PIN={dis:c=>/^(Kapı kil
 for(const m of MODLAR){const b=dugme('',()=>modSec(m));b.dataset.mod=m;b.textContent=METIN.mod[m];$('modlar').append(b)}
 const modSec=m=>{const once=mod;mod=m;girisBit();if((once==='dis')!==(m==='dis'))don(m==='dis');secili();guncelle();m==='dis'?odaSec():ipucu(METIN.modNe[m],5000)};
 // telefonda ve tablette yer dar: isik ve guvenlikte yalniz simgeler, oteki gorunumlerde yalniz oda etiketleri
-const dar=()=>W<700||H_<540,pinli=c=>PIN[mod](c)&&(!dar()||/^(isik|guven|dis)$/.test(mod)),etiketli=o=>mod==='dis'?/Park|Bahce/.test(o):dar()?!/^(isik|guven)$/.test(mod):mod==='isi'?!!isiOf(o):mod!=='guven'||CZ.some(c=>c.oda===o&&PIN.guven(c));
+const dar=()=>W<700||H_<540,pinli=c=>PIN[mod](c)&&(!dar()||/^(isik|guven|dis)$/.test(mod)),etiketli=o=>mod==='dis'?o==='Bahce':dar()?!/^(isik|guven)$/.test(mod):mod==='isi'?!!isiOf(o):mod!=='guven'||CZ.some(c=>c.oda===o&&PIN.guven(c));
 const olcekYaz=()=>{const e=$('olcek'),a=METIN.olcek[mod];e.hidden=kip!=='ust'||!a;if(!a)return;e.style.setProperty('--renkler',(mod==='isi'?ISIR:ENR).map(q=>q[1]).join(','));e.firstElementChild.textContent=a[0];e.lastElementChild.textContent=a[1]};
 {const b=document.createElement('button');b.textContent=METIN.tumEv;b.onclick=yukari;$('odalar').prepend(b)}
 tuval.setAttribute('aria-label',METIN.sahne);odaSec();
@@ -52,7 +52,7 @@ const guncelle=()=>{for(const c of CZ){const a=String(c.acik),r=riskli(c),d=duru
   for(const e of[c.kutu,c.nokta])if(e){e.classList.toggle('riskli',r);simge(e,r&&e===c.nokta?'unlem':ikonu(c))}
   if(c.tur==='isi'){yazi(c.cikti,METIN.derece(c.hedef));c.isiD.forEach((b,i)=>nit(b,'aria-disabled',String(c.hedef===ISI[i])))}}
  for(const s of document.querySelectorAll('section[data-o]'))yazi(s.oz,odaOzet(s.dataset.o,true));
- for(const b of $('etler').children){const o=b.dataset.o,r=CZ.find(c=>c.oda===o&&riskli(c));b.hidden=!etiketli(o);b.classList.toggle('riskli',!!r);yazi(b.querySelector('span'),r?riskYaz(o):odaOzet(o));const yan=CZ.some(c=>c.oda===o&&c.tur==='lamba'&&c.acik),genel=mod==='dis'||mod==='ev',i=r?'unlem':mod==='isik'?'lamba':mod==='enerji'?'simsek':mod==='guven'?'kalkan':mod==='isi'?'isi':o==='Park'?'simsek':o==='Bahce'?'lamba':'',dolu=i!=='lamba'||yan,e=b.firstChild;if(e.dataset.i!==i+dolu){e.dataset.i=i+dolu;e.hidden=!i;e.innerHTML=i?ikon(i):''}e.style.background=r?'':mod==='isi'&&isiOf(o)?'#'+karis(ISIR,isiOf(o).simdi).getHexString():mod==='enerji'?'#'+karis(ENR,Math.min(1,Math.sqrt(odaWatt(o)/2200))).getHexString():'';nit(b,'aria-label',odaAdi(o)+', '+b.querySelector('span').textContent);b.dataset.yan=mod==='isik'||genel&&o==='Bahce'?String(yan):''}
+ for(const b of $('etler').children){const o=b.dataset.o,r=CZ.find(c=>c.oda===o&&riskli(c));b.hidden=!etiketli(o);b.classList.toggle('riskli',!!r);yazi(b.querySelector('span'),r?riskYaz(o):odaOzet(o));const yan=CZ.some(c=>c.oda===o&&c.tur==='lamba'&&c.acik),i=r?'unlem':mod==='isik'?'lamba':mod==='enerji'?'simsek':mod==='guven'?'kalkan':mod==='isi'?'isi':o==='Bahce'?'simsek':'',dolu=i!=='lamba'||yan,e=b.firstChild;if(e.dataset.i!==i+dolu){e.dataset.i=i+dolu;e.hidden=!i;e.innerHTML=i?ikon(i):''}e.style.background=r?'':mod==='isi'&&isiOf(o)?'#'+karis(ISIR,isiOf(o).simdi).getHexString():mod==='enerji'?'#'+karis(ENR,Math.min(1,Math.sqrt(odaWatt(o)/2200))).getHexString():'';nit(b,'aria-label',odaAdi(o)+', '+b.querySelector('span').textContent);b.dataset.yan=mod==='isik'?String(yan):''}
  const P=CZ.filter(c=>c.tur==='isi'),n=LMB.filter(l=>l.acik).length,K=CZ.find(c=>c.tur==='kilit'),W_=ODALAR.reduce((a,o)=>a+odaWatt(o),0);
  yazi($('oIsi'),METIN.derece(Math.round(P.reduce((a,c)=>a+c.simdi,0)/P.length)));yazi($('oIsik'),METIN.isikKisa(n));yazi($('oKapi'),K.acik?METIN.kapali:METIN.kapiAcik);$('oKapi').classList.toggle('riskli',!K.acik);yazi($('oEnerji'),METIN.kw(W_));baslikYaz();uyariYaz();sahneYaz()};
 // odada tek uyari varsa ne oldugu, birden coksa sayisi yazar: ikincisi gizli kalmasin
@@ -60,7 +60,7 @@ const riskYaz=o=>{const L=CZ.filter(c=>c.oda===o&&riskli(c));return L.length>1?M
 // oda satirinda (uzun) ve evin ustundeki etikette (kisa) yazan bilgi, secili gorunume gore
 const odaOzet=(o,uzun)=>{const L=CZ.filter(c=>c.oda===o),n=L.filter(c=>c.tur==='lamba'&&c.acik).length,i=isiOf(o),s=L.find(c=>c.tur==='sarj'),I=i&&METIN.derece(mod==='isi'?i.simdi.toFixed(1).replace('.',METIN.ondalik):Math.round(i.simdi));
  if(mod==='enerji')return METIN.kw(odaWatt(o));if(mod==='isik')return METIN.isikKisa(n);if(mod==='isi')return I||METIN.disari;if(mod==='guven')return L.some(riskli)?riskYaz(o):METIN.guvende;
- return s?(uzun?durumu(s):METIN.yuzde(Math.floor(s.pil))):uzun?METIN.isik(n)+(I?', '+I:''):I||METIN.isikEt(n)};
+ return s?(uzun?METIN.isik(n)+', '+METIN.araba(Math.floor(s.pil)):METIN.yuzde(Math.floor(s.pil))):uzun?METIN.isik(n)+(I?', '+I:''):I||METIN.isikEt(n)};
 const baslikYaz=()=>{const ic=kip!=='ust'&&oda,r=CZ.filter(riskli).length;yazi($('bas'),ic?odaAdi(oda):METIN.evim);yazi($('durum'),ic?(()=>{const m=mod;mod='ev';const s=odaOzet(oda,true);mod=m;return s})():r?METIN.uyariVar(r):METIN.yolunda)};
 // ---- tek tuslar: isiklar, panjurlar, aletler, hepsi. Dugme ne yapacagini yazar; geri al, basmadan onceki hali getirir ----
 let sahneO=null;
@@ -99,7 +99,7 @@ let bas_=null;tuval.addEventListener('pointerdown',e=>{bas_={x:e.clientX,y:e.cli
 tuval.addEventListener('pointermove',e=>{if(kip==='ic'){if(bas_){const k=cam.fov/57/H_;ben.yaw+=(e.clientX-bas_.x)*k;ben.pitch=T.MathUtils.clamp(ben.pitch+(e.clientY-bas_.y)*k,-1.25,1.1);ben.don=false;ben.son=null;bas_.x=e.clientX;bas_.y=e.clientY}else{const v=vurus(e),c=czBul(v);for(const q of CZ)q.nokta.classList.toggle('uz',q===c);tuval.style.cursor=c||v.yer?'pointer':'grab'}}else if(kip==='ust'&&!bas_&&e.pointerType==='mouse'){const w=vurus(e);uzer=mod==='dis'&&evde(w)?null:ustOda(w.p);tuval.style.cursor=uzer||(mod==='dis'&&evde(w))?'pointer':'grab'}});
 tuval.addEventListener('pointerleave',()=>uzer=null);tuval.addEventListener('pointercancel',()=>bas_=null);
 tuval.addEventListener('pointerup',e=>{const b=bas_;bas_=null;if(!b||Math.hypot(e.clientX-b.x0,e.clientY-b.y0)>7||performance.now()-b.t>600)return;const v=vurus(e);
- if(kip==='ust'){const o=ustOda(v.p);if(mod==='dis'){if(!/Park|Bahce/.test(o)){if(evde(v))modSec('ev')}else if(evde(v))modSec('ev');else odaya(o)}else if(o)odaya(o);return}if(kip!=='ic')return;
+ if(kip==='ust'){const o=ustOda(v.p);if(mod==='dis'){if(o!=='Bahce'){if(evde(v))modSec('ev')}else if(evde(v))modSec('ev');else odaya(o)}else if(o)odaya(o);return}if(kip!=='ic')return;
  const l=czBul(v);if(l){cevir(l);return}
  if(v.yer){ben.yol=yolBul(Gi,ben.x,ben.z,v.yer.x,v.yer.z).slice(1);ben.don=false;ben.son=null;const s=ben.yol.at(-1);if(s){isaret.position.set(s[0],.03,s[1]);isaret.material.opacity=.9;if(az){[ben.x,ben.z]=s;ben.yol=[]}}}});
 const tus=new Set();addEventListener('keydown',e=>{if(kip==='ic'&&e.key==='Escape')yukari();if(document.activeElement===tuval&&/^(Arrow|Key[WASD])/.test(e.code)){tus.add(e.code);e.preventDefault()}});addEventListener('keyup',e=>tus.delete(e.code));addEventListener('blur',()=>tus.clear());

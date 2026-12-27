@@ -20,5 +20,5 @@ lamba('Banyo lambası','Banyo',8.2,2.42,7.25,9,[tavanL(8.2,7.25,.2)],{vy:2.45,r:
 
 lamba('Tavan lambası','Oda2',12,2.42,6.4,10,[tavanL(12,6.4,.22)],{r:.3});
 lamba('Koridor lambası','Antre',8.3,2.3,5.42,6,[tavanL(8.3,5.42,.15)],{golge:false,m:4.5,r:.3});
-{yum(13.42,1.86,8.755,.1,.22,.07,M.koyu,.004);const m=ampul(13.47,1.85,8.79,.026);lamba('Park lambası','Park',13.47,1.8,9.15,12,[m],{golge:false,m:8,r:.3})}
+{yum(13.42,1.86,8.755,.1,.22,.07,M.koyu,.004);const m=ampul(13.47,1.85,8.79,.026);lamba('Park lambası','Bahce',13.47,1.8,9.15,12,[m],{golge:false,m:8,r:.3})}
 lamba('Bahçe ışıkları','Bahce',4.74,.35,12.2,7,[BI.amp],{golge:false,m:6,r:.3,vy:.1});

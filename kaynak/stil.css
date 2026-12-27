@@ -2,8 +2,8 @@
  --zemin:#F2F4F3;--murekkep:#101C22;--ikincil:#45525A;--sinir:#69757D;--beyaz:#FFFFFF;--kapali-zemin:#D5DBDD;
  --isik:#F5B335;--risk:#C2201F;--acik:#2FA36B;--gece:#1A2330;
  /* oda rengi: baslik blogu, birincil dugme, acik anahtar. -u: uzerine gelince */
- --ana:#15202A;--salon:#0F3D33;--mutfak:#123F4B;--oda:#1B2F57;--banyo:#0A4F55;--antre:#8A3518;--park:#2B3A42;--bahce:#23452F;
- --ana-u:#2F3E4B;--salon-u:#174F43;--mutfak-u:#1A5463;--oda-u:#27427A;--banyo-u:#0E656D;--antre-u:#A3441F;--park-u:#3D5059;--bahce-u:#2F5A3E;
+ --ana:#15202A;--salon:#0F3D33;--mutfak:#123F4B;--oda:#1B2F57;--banyo:#0A4F55;--antre:#8A3518;--bahce:#23452F;
+ --ana-u:#2F3E4B;--salon-u:#174F43;--mutfak-u:#1A5463;--oda-u:#27427A;--banyo-u:#0E656D;--antre-u:#A3441F;--bahce-u:#2F5A3E;
  --blok:var(--ana);--blok-u:var(--ana-u);
  --cizgi:color-mix(in srgb,var(--murekkep) 20%,transparent);--dokun:color-mix(in srgb,var(--murekkep) 10%,transparent);
  --baslik:'Familjen Grotesk',sans-serif;--metin:Figtree,sans-serif;
@@ -96,7 +96,6 @@ button:empty{display:none}
 .panel[data-oda=Salon]{--blok:var(--salon);--blok-u:var(--salon-u)}
 .panel[data-oda=Mutfak]{--blok:var(--mutfak);--blok-u:var(--mutfak-u)}
 .panel[data-oda=Bahce]{--blok:var(--bahce);--blok-u:var(--bahce-u)}
-.panel[data-oda=Park]{--blok:var(--park);--blok-u:var(--park-u)}
 .panel:is([data-oda=Oda],[data-oda=Oda2]){--blok:var(--oda);--blok-u:var(--oda-u)}
 .panel[data-oda=Banyo]{--blok:var(--banyo);--blok-u:var(--banyo-u)}
 .panel[data-oda=Antre]{--blok:var(--antre);--blok-u:var(--antre-u)}

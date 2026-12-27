@@ -14,7 +14,7 @@
 window.METIN={
  hazirlaniyor:'Ev hazırlanıyor…',evim:'Evim',yolunda:'Her şey yolunda',uyariKisa:n=>n+' uyarı',uyariVar:n=>n+' uyarı var',
  panel:'Ev yönetimi',odalar:'Odalar',tumEv:'Tüm ev',dikkat:'Dikkat',modlar:'Evin üstünde gösterilen bilgi',
- oda:{Oda:'Oda 1',Oda2:'Oda 2',Park:'Park alanı',Bahce:'Bahçe'},cihaz:{}, // gorunen adlar. Bos kalan oldugu gibi yazilir
+ oda:{Oda:'Oda 1',Oda2:'Oda 2',Bahce:'Bahçe ve park'},cihaz:{}, // gorunen adlar. Bos kalan oldugu gibi yazilir
  sahne:'3 boyutlu ev. Odanın içinde ok tuşlarıyla yürü, Escape ile tüm eve dön.',
  mod:{dis:'Dış',ev:'İç',isik:'Işıklar',isi:'Sıcaklık',enerji:'Enerji',guven:'Güvenlik'},
  modNe:{ev:'Gezmek istediğin odaya bas',isik:'Lambaya basınca yanar ya da söner',isi:'Mavi serin, turuncu sıcak oda',enerji:'Yeşil az, kırmızı çok harcayan oda',guven:'Musluk, ocak, buzdolabı ve kapı'},
@@ -28,7 +28,7 @@ window.METIN={
  tekAd:{isik:n=>n?'Işıkları kapat':'Işıkları aç',panjur:n=>n?'Panjurları kapat':'Panjurları aç',alet:()=>'Aletleri kapat',hepsi:()=>'Hepsini kapat'},
  tekAlt:{isik:n=>n?n+' ışık açık':'Hepsi kapalı',panjur:(n,t)=>n===t?'Hepsi açık':n?n+' odada açık':'Hepsi kapalı',alet:n=>n?n+' alet çalışıyor':'Çalışan yok',hepsi:()=>'Isıtma, şarj hariç'},
  tekOldu:{isik:'Bütün ışıklar kapandı',isikAc:'Bütün ışıklar açıldı',panjur:'Bütün panjurlar kapandı',panjurAc:'Bütün panjurlar açıldı',alet:'Aletler kapandı',hepsi:'Işıklar, panjurlar, aletler ve su kapandı',isi:n=>`Bütün odalar ${n}° olacak`},
- isik:n=>n?n+' ışık açık':'Işıklar kapalı',isikEt:n=>n?'Işık açık':'Işık kapalı',isikKisa:n=>n?n+' açık':'Kapalı',derece:n=>n+'°',yuzde:n=>'%'+n,ondalik:',',guvende:'Güvende',disari:'Dışarıda',
+ isik:n=>n?n+' ışık açık':'Işıklar kapalı',isikEt:n=>n?'Işık açık':'Işık kapalı',isikKisa:n=>n?n+' açık':'Kapalı',derece:n=>n+'°',yuzde:n=>'%'+n,araba:n=>'araba %'+n,ondalik:',',guvende:'Güvende',disari:'Dışarıda',
  kw:w=>w>=1000?(w/1000).toFixed(1).replace('.',',')+' kW':Math.round(w)+' W',
  evIsi:'Ev sıcaklığı',evIsiAlt:(a,b)=>a===b?'Bütün odalar aynı':`Odalar ${a}–${b}°`,evIsiDus:'Bütün evin ısısını düşür',evIsiArt:'Bütün evin ısısını artır',
  isiDus:'Isıyı düşür',isiArt:'Isıyı artır',isitma:o=>o+' ısıtma',
