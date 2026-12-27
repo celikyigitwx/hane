@@ -1,6 +1,6 @@
 // node arac/kur.mjs : kaynak/ icindeki parcalardan siteyi kurar. Sayfalar kok klasore ve en/ altina, ortak dosyalar varlik/ icine yazilir
 import fs from 'node:fs';import path from 'node:path';import{build}from'esbuild';
-import{ADRES,DEPO,YOL,METIN}from'../kaynak/site/metin.mjs';import{yolcu,bas,serit,dip,LOGO}from'../kaynak/site/parca.mjs';import*as S from'../kaynak/site/sayfalar.mjs';
+import{ADRES,DEPO,YOL,METIN}from'../kaynak/site/metin.mjs';import{yolcu,surum,bas,serit,dip,LOGO}from'../kaynak/site/parca.mjs';import*as S from'../kaynak/site/sayfalar.mjs';
 process.chdir(path.join(import.meta.dirname,'..'));const o=f=>fs.readFileSync(f,'utf8'),yaz=(f,s)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,s)};
 // ---- ev: numarali parcalar sirayla birlesir, Three.js ile tek dosya olur. ev-yalin.js ayni kodun 3B'siz hali ----
 const ham=fs.readdirSync('kaynak/ev').filter(f=>/^\d\d-.*\.js$/.test(f)).sort().map(f=>o('kaynak/ev/'+f)).join('\n').replace('/*MANIFEST*/',()=>o('kaynak/ev/manifest.json')).replace('/*EV*/',()=>o('kaynak/ev/plan.json'));
@@ -13,7 +13,7 @@ yaz('varlik/simge.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -19
 // ---- sayfalar ----
 for(const dil of['tr','en']){globalThis.window={};(0,eval)(o(`kaynak/ev/metin-${dil}.js`));const E=window.METIN;
  for(const sayfa of['ana','ev','set','yaz','yok']){const y=yolcu(dil,sayfa);let g,ek='',son=`<script src="${y.v('site.js')}" defer></script>`;
-  if(sayfa==='ev'){const ev=o('kaynak/ev/govde.html').replace('{sahneAd}',E.panel).replace(/ data-m="(\w+)"([^>]*)>/g,(_,k,a)=>a+'>'+E[k]).replace(/ data-ma="(\w+)"/g,(_,k)=>` aria-label="${E[k]}"`);g=S.ev(dil,y,ev);ek=`<link rel="stylesheet" href="${y.v('ev.css')}">\n`;g=g.replace('</main>',()=>`<script>window.KOK='${y.kok}'</script><script src="${y.v('metin-'+dil+'.js')}"></script><script src="${y.v('acilis.js')}"></script>\n</main>`)}else g=S[sayfa](dil,y);
+  if(sayfa==='ev'){const ev=o('kaynak/ev/govde.html').replace('{sahneAd}',E.panel).replace(/ data-m="(\w+)"([^>]*)>/g,(_,k,a)=>a+'>'+E[k]).replace(/ data-ma="(\w+)"/g,(_,k)=>` aria-label="${E[k]}"`);g=S.ev(dil,y,ev);ek=`<link rel="stylesheet" href="${y.v('ev.css')}">\n`;g=g.replace('</main>',()=>`<script>window.KOK='${y.kok}';window.SURUM=${JSON.stringify(Object.fromEntries(['cam.js','ev.js','ev-yalin.js'].map(f=>[f,surum(f)])))}</script><script src="${y.v('metin-'+dil+'.js')}"></script><script src="${y.v('acilis.js')}"></script>\n</main>`)}else g=S[sayfa](dil,y);
   // ev eskiden ana sayfadaydi: eski oda adresleri yeni yerine gider
   if(sayfa==='ana')ek=`<script>if(/^#(salon|mutfak|oda-1|oda-2|banyo|antre|bahce|park)$/.test(location.hash)||/[?&](hal|gunduz)\\b/.test(location.search))location.replace('${y.git('ev').split('/').pop()}'+location.search+location.hash)</script>\n`;
   yaz(YOL[dil][sayfa],bas(dil,sayfa,y,ek)+`<body>\n${serit(dil,sayfa,y)}\n${g}\n${dip(dil,sayfa,y)}\n${son}\n</body>\n</html>\n`)}}

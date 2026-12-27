@@ -2,7 +2,7 @@
 // 3B siniflarinin yerine hicbir sey yapmayan bir vekil gecer, yonetim penceresi ve kayit aynen calisir.
 (()=>{
 const KOK=window.KOK||'',ev=document.getElementById('ev'),H=()=>METIN.hata;
-const betik=ad=>new Promise((r,h)=>{const s=document.createElement('script');s.async=false;s.src=KOK+'varlik/'+ad;s.onload=r;s.onerror=()=>h(Error(ad));document.head.append(s)});
+const betik=ad=>new Promise((r,h)=>{const s=document.createElement('script');s.async=false;s.src=KOK+'varlik/'+ad+(window.SURUM?.[ad]||'');s.onload=r;s.onerror=()=>h(Error(ad));document.head.append(s)});
 window.evMesaj=(baslik,metin)=>{let y=document.getElementById('yuk');if(!y){y=document.createElement('div');y.id='yuk';document.getElementById('sahne').append(y)}
  y.className='hata';y.setAttribute('role','alert');y.style.cssText='opacity:1;pointer-events:none;text-align:center;padding:0 24px 60px;gap:10px';y.replaceChildren();
  const b=document.createElement('strong'),p=document.createElement('p'),d=document.createElement('button');b.textContent=baslik;p.textContent=metin;p.style.cssText='font-size:16px;max-width:34ch;margin:0 auto';d.textContent=H().tekrar;d.className='tekrar';d.style.cssText='pointer-events:auto;justify-self:center';d.onclick=()=>location.reload();y.append(b,p,d)};

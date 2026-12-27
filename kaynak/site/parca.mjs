@@ -1,12 +1,14 @@
 // Ortak parcalar: her biri bir kez yazilir, butun sayfalar buradan alir
-import fs from 'node:fs';import{ADRES,DEPO,YOL,METIN}from'./metin.mjs';
+import fs from 'node:fs';import{createHash}from'node:crypto';import{ADRES,DEPO,YOL,METIN}from'./metin.mjs';
 const simgeKod=fs.readFileSync(new URL('../ev/11-a-simge.js',import.meta.url),'utf8');
 export const ikon=new Function(simgeKod+';return ikon')(),karo=new Function(simgeKod+';return karo_')();
 export const kac=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 // logo: evin uc catisi ve isigi yanan kapisi
 export const LOGO='<svg viewBox="0 0 44 26" aria-hidden="true"><path d="M1 25V14.500L9.500 7l4.600 4L22 2.500l7.900 8.500L34.500 8 43 15v10z"/><path d="M19 25v-9h6v9z" fill="#F5B335"/></svg>';
 // {dil, sayfa} -> o sayfadan kokteki dosyaya giden yol
-export const yolcu=(dil,sayfa)=>{const kok=dil==='en'?'../':'';return{kok,git:(s,d=dil)=>kok+YOL[d][s],v:f=>kok+'varlik/'+f}};
+// surum kodu: dosya degisince adresi de degisir, tarayici eski kopyayi yeni sayfayla karistirmaz
+export const surum=f=>'?v='+createHash('sha256').update(fs.readFileSync('varlik/'+f)).digest('hex').slice(0,8);
+export const yolcu=(dil,sayfa)=>{const kok=dil==='en'?'../':'';return{kok,git:(s,d=dil)=>kok+YOL[d][s],v:f=>kok+'varlik/'+f+surum(f)}};
 export const resim=(y,ad,alt,{g,b,genis='100vw',boy=[],sinif='',ilk=false}={})=>`<img src="${y.v('resim/'+ad+'.webp')}"${boy.length?` srcset="${boy.map(w=>`${y.v('resim/'+ad+'-'+w+'.webp')} ${w}w`).join(', ')}, ${y.v('resim/'+ad+'.webp')} ${g}w" sizes="${genis}"`:''} width="${g}" height="${b}" alt="${kac(alt)}"${sinif&&` class="${sinif}"`}${ilk?' fetchpriority="high"':' loading="lazy" decoding="async"'}>`;
 export const dugme=(yazi,git,tur='birincil',ek='')=>`<a class="${tur}" href="${git}"${ek&&' '+ek}>${yazi}</a>`;
 const menuL=(m,y,sayfa)=>['ana','ev','set','yaz'].map(s=>`<li><a href="${y.git(s)}"${s===sayfa?' aria-current="page"':''}>${m[s]}</a></li>`).join('');
