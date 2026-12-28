@@ -42,10 +42,12 @@ const led=L=>{for(const[x,y,z,w,d]of L)CG(x,y,z,w,.01,d,DM.led).castShadow=false
 // ana cati sokaga paralel, giristeki dik besik onu keser. On egim ana catidan sag kanada kesintisiz surer (iki mahya ayni duzlemde)
 {const a=.68,b=1,Z=4.21,Rm=3+(8.72-Z)*Math.tan(a),ZW=6.21,Rw=Rm-(ZW-Z)*Math.tan(a),C=5.5,Rc=2.85+1.93*Math.tan(b),pm=duzlem(Z,Rm,a),pw=duzlem(ZW,Rw,a),pc=duzlem(C,Rc,b),e0=C-1.93,e1=C+1.93,x0=-1.75,x1=14.75,o=9.12;
  // on egim: ust parca, govde, giris catisinin iki yaninda sacak
- egim(1,Z,Rm,1,0,ZW-Z,x0,10.6,a,'ab',B=>panel(B,7.85,.72,2,1));egim(1,Z,Rm,1,ZW-Z,8.56-Z,x0,10.12,a,'at');egim(1,Z,Rm,1,8.56-Z,o-Z,x0,3.5,a,'ast');egim(1,Z,Rm,1,8.56-Z,o-Z,7.5,10.12,a,'st');egim(1,Z,Rm,1,ZW-Z,o-Z,10.12,x1,a,'bst',B=>panel(B,7.85,2.75,6,1));
+ egim(1,Z,Rm,1,0,ZW-Z,x0,10.6,a,'ab',B=>panel(B,7.85,.72,2,1));egim(1,Z,Rm,1,ZW-Z,8.56-Z,x0,10.12,a,'at');egim(1,Z,Rm,1,8.56-Z,o-Z,x0,3.42,a,'ast');egim(1,Z,Rm,1,8.56-Z,o-Z,7.58,10.12,a,'st');egim(1,Z,Rm,1,ZW-Z,o-Z,10.12,x1,a,'bst',B=>panel(B,7.85,2.75,6,1));
  egim(1,Z,Rm,-1,0,5,x0,10.6,a,'abst');egim(1,ZW,Rw,-1,0,3,10.12,x1,a,'bst');mahya(1,Z,Rm,x0,10.6);mahya(1,ZW,Rw,10.12,x1);
  // giris catisi: icerde tavanin ustunde kalir, disarida asagi iner
- for(const s of[-1,1]){egim(0,C,Rc,s,0,2.0,5.05,8.76,b,'');egim(0,C,Rc,s,0,2.3,8.76,10,b,'bst')}mahya(0,C,Rc,5.1,10.02);
+ for(const s of[-1,1]){egim(0,C,Rc,s,0,2.0,5.05,8.76,b,'');egim(0,C,Rc,s,0,2.05,8.76,10,b,'bst')}mahya(0,C,Rc,5.1,10.02);
+ // iki catinin birlestigi egik dere: ana egim ince seritlerle giris catisina kadar uzar
+ for(let z=8.56;z<o-.01;z+=.07){const v=(Rc-pm(z+.07))/Math.tan(b);egim(1,Z,Rm,1,z-Z,z+.07-Z,3.42,C-v,a,'');egim(1,Z,Rm,1,z-Z,z+.07-Z,C+v,7.58,a,'')}
  // duvarlarin catiya kadar uzayan ustu
  const y0=H-.02,serit=(z0,z1,p,u0,u1)=>cokgen(1,[[z0,y0],[z1,y0],[z1,p(z1)],[z0,p(z0)]],u0,u1-u0,DM.dis);serit(8.42,8.755,pm,-1.135,e0);serit(8.42,8.755,pm,e1,14.175);serit(-.335,0,pm,-1.135,10.155);serit(3.665,4,pw,10.155,14.175);
  kalkan(1,-1.135,.335,-.335,8.755,Z,pm,DM.dis);kalkan(1,9.82,.335,-.335,8.755,Z,pm,DM.dis);kalkan(1,13.84,.335,3.665,8.755,ZW,pw,DM.dis);kalkan(0,8.42,.335,e0,e1,C,pc,DM.dis);
@@ -139,4 +141,4 @@ const GKR=(a,b)=>[new T.Color(a),new T.Color(b)],LK=GKR('#fff6e8','#55524d'),GB=
  const u=ufuk.material;u.map=ufukD[g];u.color.copy(GU[g]);if(g&&!ic)scene.background.copy(GB[1]);
  const cam_=g&&!ic&&catiK>.5;M.cam.opacity+=((cam_?.42:.1)-M.cam.opacity)*q;M.cam.roughness=cam_?.07:.35;M.cam.envMapIntensity=cam_?1.1:.3};
 // ---- cati: 1 kapali, 0 acik. Yatay bir kesit yukaridan asagi iner ----
-let catiK=1;const catiKare=d=>{gunKare(d);const h=kip==='ic'?1:kip==='gecis'?0:mod==='dis'?1:0;if(catiK!==h){catiK=az||kip==='ic'?h:T.MathUtils.clamp(catiK+Math.sign(h-catiK)*d/1.05,0,1)}const k=catiK,e=k*k*(3-2*k);kesit.constant=k===1?9:H-.35+e*(AY-H+.75);catiG.visible=k>0;tavanG.visible=kip==='ic'||(kip==='ust'&&k===1);ufuk.visible=kip!=='ic'};
+let catiK=1,catiKal=false;const catiKare=d=>{gunKare(d);const h=kip==='ic'?1:kip==='gecis'?+catiKal:mod==='dis'?1:0;if(catiK!==h){catiK=az||kip==='ic'?h:T.MathUtils.clamp(catiK+Math.sign(h-catiK)*d/1.05,0,1)}const k=catiK,e=k*k*(3-2*k);kesit.constant=k===1?9:H-.35+e*(AY-H+.75);catiG.visible=k>0;tavanG.visible=kip==='ic'||k===1;ufuk.visible=kip!=='ic'};

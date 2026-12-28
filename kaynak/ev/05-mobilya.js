@@ -54,7 +54,7 @@ const bz={};{const g=grup(.33,5.22,PI/2),ic=duz('#eef0ea',{roughness:.3});kutu(-
  for(const y of[.38,.65,.92])kutu(-.29,y,-.25,.58,.012,.44,duz('#cfd8d6',{roughness:.2}),1,false,g);
  for(const[x,y,a,h,c]of[[-.2,.932,.035,.19,'#f3f0e6'],[-.1,.932,.03,.13,'#b4532a'],[.02,.932,.035,.1,'#d9a441'],[.16,.932,.032,.2,'#35523f'],[-.17,.662,.05,.09,'#c98f55'],[0,.662,.045,.12,'#e5dcc4'],[.17,.662,.04,.15,'#7d3b2a'],[.1,.392,.06,.08,'#d9c9a3']])sil(x,y,.02,a,a,h,duz(c,{roughness:.4}),g);
  for(const[x,z,c]of[[-.2,.05,'#a8322a'],[-.11,.09,'#a8322a'],[-.15,-.02,'#7e9a3c'],[-.05,.02,'#a8322a']])ekle(new T.SphereGeometry(.045,16,12),duz(c,{roughness:.35}),x,.437,z,g);kutu(-.26,.14,-.16,.52,.17,.36,duz('#b9c9c4',{roughness:.2}),1,false,g);
- for(const[k,y,h]of[['ust',1.175,.585],['alt',.05,1.115]]){const p=new T.Group();p.position.set(-.34,0,.3);g.add(p);yum(0,y,-.06,.68,h,.06,M.ada,.004,p);yum(.655,k==='ust'?1.2:.75,-.008,.014,k==='ust'?.3:.38,.022,M.celik,.005,p);if(k==='alt')for(const q of[.3,.62])kutu(.06,q,-.105,.54,.05,.047,ic,1,false,p);canliG(p);bz[k]=p}}
+ for(const[k,y,h]of[['ust',1.175,.585],['alt',.05,1.115]]){const p=new T.Group();p.position.set(.34,0,.3);g.add(p);yum(-.68,y,-.06,.68,h,.06,M.ada,.004,p);yum(-.669,k==='ust'?1.2:.75,-.008,.014,k==='ust'?.3:.38,.022,M.celik,.005,p);if(k==='alt')for(const q of[.3,.62])kutu(-.6,q,-.105,.54,.05,.047,ic,1,false,p);canliG(p);bz[k]=p}}
 kay=-.35;kase(2.2,.752,6.08,.15,.08,duz('#1C1D1F',{roughness:.5,side:T.DoubleSide,shadowSide:T.DoubleSide}));for(const[x,z,c]of[[2.14,6.05,'#b3261e'],[2.24,6.04,'#d08a1c'],[2.2,6.14,'#b3261e'],[2.27,6.12,'#6f8f2e']])ekle(new T.SphereGeometry(.04,18,14),duz(c,{roughness:.35}),x,.815,z);
 kay=0;
 // oda: tek parca L masa, gardirop, raf
