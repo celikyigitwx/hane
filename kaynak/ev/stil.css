@@ -118,11 +118,28 @@ button:empty{display:none}
 @media(max-width:339px){.sayi{gap:0}.sayi output{min-width:36px}.satir{gap:6px}.satir .karo{width:30px;height:30px}}
 section[data-o] h2,section[data-o] .odaB{font:inherit}
 .ust section[data-o] .liste,.ic section[data-o]:not(.secili),.ic #sahneB{display:none}
-/* evin ustundeki gorunum secilince pencere de yalniz o esyalari gosterir */
-.ust:is([data-mod=isik],[data-mod=isi],[data-mod=guven]) section[data-o] .liste{display:block}
-.ust[data-mod=isik] .satir:not(.lamba),.ust[data-mod=isi] .satir:not(.isi),.ust[data-mod=guven] .satir:not(.musluk,.kuvet,.ocak,.buz,.kilit){display:none}
-.ust[data-mod=isik] section[data-o]:not(:has(.lamba)),.ust[data-mod=isi] section[data-o]:not(:has(.isi)),.ust[data-mod=guven] section[data-o]:not(:has(.musluk,.kuvet,.ocak,.buz,.kilit)){display:none}
-.ust:is([data-mod=isik],[data-mod=isi],[data-mod=guven]) .odaB{font-weight:600}
+@media(min-width:900px){.panel.kd{display:grid;align-content:safe center;justify-items:stretch}}
+/* yuvarlak kontrol: isik, sicaklik, enerji, guvenlik. Koyu zemin, ince yay, ortada ac kapa, altta deger */
+.panel.kd{--cizgi:rgba(255,255,255,.2);--ikincil:#B7C3C9;--dokun:rgba(255,255,255,.12);--sinir:#8D9AA2;background:var(--murekkep);color:var(--beyaz)}
+.kd #ozetB dl,.kd #ozetB::before,.kd :is(#sahneB,#odaL,#ornek),.kd .evB:has(#uyari[hidden]){display:none}
+.panel.kd :focus-visible{outline-color:var(--beyaz)}.kd #uyariL .git{color:#FFB4AE}
+#kadranB{text-align:center}#kBas{font:var(--h2);letter-spacing:-.01em}#kAlt{margin:2px auto 0;color:var(--ikincil);font-variant-numeric:tabular-nums}
+#kadran{position:relative;width:min(320px,100%);aspect-ratio:1;margin:var(--b5) auto;--ky:color-mix(in srgb,var(--k) 72%,var(--beyaz))}
+#kadran::before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 62%,transparent),transparent);opacity:calc(.12 + .78*var(--kf));transition:opacity .2s}#kadran[data-yanik=false]::before{opacity:0}
+#kSurgu{position:absolute;inset:0;border-radius:50%;pointer-events:none}#kSurgu svg{width:100%;height:100%;fill:none;overflow:visible;stroke-linecap:round}
+#kSurgu .iz{stroke:rgba(255,255,255,.24);stroke-width:4}#kSurgu .dolu{stroke:var(--k);stroke-width:5}
+#kSurgu .topuz{fill:var(--murekkep);stroke:var(--k);stroke-width:4;transition:r .18s var(--yumusak)}#kSurgu.cekiyor .topuz{r:18px}
+#kSurgu[role=slider] .tut{stroke:transparent;stroke-width:50;stroke-linecap:butt;pointer-events:stroke;touch-action:none;cursor:grab}#kSurgu.cekiyor .tut{cursor:grabbing}
+.panel.kd #kSurgu:focus-visible{outline:0}#kSurgu:focus-visible .topuz{stroke:var(--beyaz);fill:var(--k)}
+#kGuc{position:absolute;left:50%;top:50%;translate:-50% -50%;width:104px;height:104px;padding:0;display:grid;place-items:center;border-radius:50%;background:#1E2A31;color:var(--ky)}#kGuc svg{width:32px;height:32px}
+#kadran[data-yanik=false] #kGuc{color:var(--ikincil)}#kGuc[aria-disabled=true]{cursor:default}.panel.kd #kGuc:focus-visible{border-radius:50%}
+#kYazi{position:absolute;left:0;right:0;bottom:-1%;display:grid;justify-items:center;color:var(--ky);pointer-events:none}#kYazi b{font:700 1.75rem/2rem var(--baslik);font-variant-numeric:tabular-nums}.kd[data-mod=guven] #kYazi b{font-size:1.375rem}#kYazi span{font:600 .875rem/1.25rem var(--metin)}#kadran[data-yanik=false] #kYazi{color:var(--ikincil)}
+#kOda{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--b2)}#kOda[data-mod=guven]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#kOda button{display:grid;align-content:center;gap:1px;min-height:60px;padding:var(--b2) 2px;border-radius:var(--k3);background:rgba(255,255,255,.09);transition:background-color .15s}
+#kOda b{font:600 .8125rem/1.125rem var(--metin)}#kOda small{font:400 .8125rem/1.125rem var(--metin);color:var(--ikincil);font-variant-numeric:tabular-nums}
+#kOda [aria-pressed=true]{background:var(--beyaz);color:var(--murekkep)}#kOda [aria-pressed=true] small{color:#45525A}#kOda .riskli{background:var(--risk)}#kOda .riskli small{color:inherit}
+#kGeri{margin-top:var(--b2);font-size:.875rem;padding:0 var(--b3)}
+@media(hover:hover){#kOda button:not([aria-pressed=true],.riskli):hover{background:rgba(255,255,255,.16)}#kGuc:not([aria-disabled=true]):hover{background:#2A3840}#kSurgu:has(.tut:hover) .topuz{r:18px}}
 
 .ust section[data-o]{border-top:1px solid var(--cizgi)}
 .ic section.secili .odaB{font:var(--h2);min-height:44px;margin-bottom:var(--b1)}.ic section.secili .odaB :is(span,svg){display:none}
@@ -156,6 +173,7 @@ section[data-o] h2,section[data-o] .odaB{font:inherit}
  .panel{display:block}
  #ozetB::before{margin-right:calc(-1*var(--kenar))}#ozetB dl{gap:var(--b3) var(--b4)}
  .evB,.ic .evB{margin-top:var(--b4);border-top:1px solid var(--cizgi);padding-top:var(--b4)}}
+@media(max-width:899px){.panel.kd{display:block}.kd #ozetB{display:none}.panel.kd>*{max-width:440px;margin-inline:auto}#kadran{width:min(264px,100%);margin:var(--b3) auto var(--b4)}#kGuc{width:92px;height:92px}.kd .evB{margin-top:var(--b5)}}
 @media(max-width:599px){
  :root{--kenar:20px}
  #gun{font:var(--kucuk);font-weight:600;padding:0 14px 0 12px}

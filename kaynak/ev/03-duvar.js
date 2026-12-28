@@ -1,12 +1,12 @@
 // ---- duvarlar: plan verisinden, tam yukseklik ----
-const H=2.6,KP=2.45,dl=EV.ac.map(o=>{const pen=o.k==='pen',h=o.o==='h',b=!pen?0:h&&o.p>8?1.02:h?(o.a<5?.03:.95):o.p<0?(o.a>5?1.02:.03):(o.a>5?.72:.03);return{...o,pen,b,h:o.k==='bos'?H:KP-b}}); // butun acikliklar tek cizgide biter: 2,15
+const H=2.6,KP=2.45,dl=EV.ac.map(o=>{const pen=o.k==='pen',h=o.o==='h',b=!pen?0:h&&o.p>8?1.02:h?(o.a<5?.03:.95):o.p<0?(o.a>5?1.02:.03):(o.a>5?.72:.03);return{...o,pen,b,h:o.k==='bos'?H:(o.u||KP)-b}}); // acikliklar ayni cizgide biter; o.u verilirse (mutfak: ustunden dolap gecer) orada
 const parca=(a0,a1,y0,y1,L)=>{const r=[];let c=a0;for(const d of L.filter(d=>d.a+d.w>a0&&d.a<a1).sort((a,b)=>a.a-b.a)){if(d.a>c)r.push([c,d.a,y0,y1]);if(d.b>y0)r.push([d.a,d.a+d.w,y0,Math.min(d.b,y1)]);if(d.b+d.h<y1)r.push([d.a,d.a+d.w,Math.max(y0,d.b+d.h),y1]);c=d.a+d.w}if(c<a1)r.push([c,a1,y0,y1]);return r};
 const K=(o,u0,u1,y0,y1,n0,n1,m,k=1.2,dik=false,ust)=>o==='h'?kutu(u0,y0,n0,u1-u0,y1-y0,n1-n0,m,k,dik,ust):kutu(n0,y0,u0,n1-n0,y1-y0,u1-u0,m,k,dik,ust);
 const duvarK=[]; // tiklama icin
 for(const[o,u0,u1,n0,n1]of EV.duv){
  const D=dl.filter(d=>d.o===o&&Math.abs(d.p-n0)<.01);
  for(const[a,b,y0,y1]of parca(u0,u1,0,H,D)){K(o,a,b,y0,y1,n0,n1,M.yesil,1.8);duvarK.push(o==='h'?new T.Box3(new T.Vector3(a,y0,n0),new T.Vector3(b,y1,n1)):new T.Box3(new T.Vector3(n0,y0,a),new T.Vector3(n1,y1,b)))}
- K(o,u0-(o==='h'?.05:0),u1+(o==='h'?.05:0),H,H+.04,n0-.01,n1+.01,M.tepe,1.2)}
+ K(o,u0-(o==='h'?.03:0),u1+(o==='h'?.03:0),H,H+.04,n0-.01,n1+.01,M.tepe,1.2)}
 // dis kaplama ve kose direkleri
 for(const[o,u0,u1,n,s]of EV.dis){const D=dl.filter(d=>d.o===o&&(Math.abs(d.p-n)<.01||Math.abs(d.q-n)<.01));for(const[a,b,y0,y1]of parca(u0,u1,0,H,D))K(o,a,b,y0,y1,s<0?n-.035:n,s<0?n:n+.035,M.dis,1.5)}
 // ic yuzler: odanin boyasi 12 mm kabuk, altinda 2 cm golge derzi, supurgelik yok

@@ -10,11 +10,11 @@ const Durum=(()=>{
  const oku=()=>{try{const v=nesne(JSON.parse(localStorage.getItem(AD)));return v.surum===SURUM?v:null}catch{return null}};
  // lambanin iki durumu var: hal=[gece,gunduz]; acik, o anki gorunumunki
  const lambaHal=q=>{q.hal[+gunduz]=!!q.acik;return[...q.hal]},ciftMi=x=>Array.isArray(x)&&x.length===2&&x.every(b=>typeof b==='boolean');
- const yaz=()=>{if(!kuruldu||HAL)return;const c={};for(const q of CZ)c[anahtar(q)]=q.tur==='lamba'?{hal:lambaHal(q)}:q.tur==='isi'?{hedef:q.hedef,eski:q.eski,simdi:+q.simdi.toFixed(1)}:{acik:!!q.acik,den:q.den||0};
+ const yaz=()=>{if(!kuruldu||HAL)return;const c={};for(const q of CZ)c[anahtar(q)]=q.tur==='lamba'?{hal:lambaHal(q),p:+q.p.toFixed(2)}:q.tur==='isi'?{hedef:q.hedef,eski:q.eski,simdi:+q.simdi.toFixed(1)}:{acik:!!q.acik,den:q.den||0};
   const s=JSON.stringify({surum:SURUM,gunduz,cihaz:c,kuvet:{dolu:+tub.dolu.toFixed(2),bosal:!!tub.bosal}});
   if(s!==sonY){sonY=s;try{localStorage.setItem(AD,s)}catch{/* depolama kapali ya da dolu: site kayitsiz calisir */}}};
  const kur=()=>{const v=HAL?null:oku(),n=Date.now();if(v){if(typeof v.gunduz==='boolean'&&!new URLSearchParams(location.search).has('gunduz')){gunduz=v.gunduz;gunYaz()}const C=nesne(v.cihaz),K=nesne(v.kuvet);
-   for(const q of CZ){const k=nesne(C[anahtar(q)]);if(q.tur==='lamba'){if(ciftMi(k.hal))q.hal=[...k.hal];q.acik=q.hal[+gunduz]}else if(q.tur==='isi'){q.hedef=sayi(k.hedef,17,26,q.hedef);q.eski=sayi(k.eski,18,26,q.eski);q.simdi=sayi(k.simdi,10,30,q.simdi);q.acik=q.hedef>17}else if(typeof k.acik==='boolean'){q.acik=k.acik;q.den=k.acik?sayi(k.den,1,n,n):0}q.k=+q.acik}
+   for(const q of CZ){const k=nesne(C[anahtar(q)]);if(q.tur==='lamba'){if(ciftMi(k.hal))q.hal=[...k.hal];q.p=sayi(k.p,.05,1,q.p);q.acik=q.hal[+gunduz]}else if(q.tur==='isi'){q.hedef=sayi(k.hedef,17,30,q.hedef);q.eski=sayi(k.eski,18,30,q.eski);q.simdi=sayi(k.simdi,10,30,q.simdi);q.acik=q.hedef>17}else if(typeof k.acik==='boolean'){q.acik=k.acik;q.den=k.acik?sayi(k.den,1,n,n):0}q.k=+q.acik}
    tub.dolu=sayi(K.dolu,0,1,tub.dolu);tub.bosal=K.bosal===true}
   kuruldu=true;guncelle();bak();addEventListener('pagehide',yaz);document.addEventListener('visibilitychange',()=>document.hidden&&yaz())};
  const sure=ms=>ms<60*DK?METIN.uyari.dakika(Math.max(1,Math.floor(ms/DK))):METIN.uyari.saat(Math.floor(ms/DK/60));

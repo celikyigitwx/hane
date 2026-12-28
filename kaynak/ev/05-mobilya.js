@@ -30,19 +30,26 @@ kay=-.4;yum(2.4,.437,2.02,.25,.024,.18,KR[0],.003);yum(2.415,.461,2.03,.21,.02,.
 raf(1.8,1.43,4.46,1.7,.24);kitap(1.9,1.43,4.59,.42);kitap(2.95,1.43,4.59,.24);
 kay=-.6;raf(1.4,1.5,4.82,1.6,.22);for(let i=0;i<4;i++)donel([[0,0],[.06,0],[.105,.016],[.1,.018],[.055,.006],[0,.006]],M.emaye,1.62,1.5+i*.011,4.94);kupa(1.86,1.5,4.94,M.pas);kupa(1.99,1.5,4.93,M.emaye);kase(2.3,1.5,4.94,.09,.075,M.koyu);vazo(2.85,1.5,4.94,.75,M.ada);
 kay=-.8;
-// mutfak: duz dolap, damarli tas tezgah, gomme evye, ankastre ocak ve firin
-dolap(.3,5.99,PI/2,.84,.6,.86,2);dolap(.3,7.355,PI/2,.87,.6,.86,2);dolap(1.02,8.12,PI,.84,.6,.86,1);dolap(1.8,8.12,PI,.72,.6,.86,2,.08,M.ada,.68);dolap(2.78,8.12,PI,1.24,.6,.86,2);kutu(0,0,7.79,.6,.86,.63,M.koyu,1);dolap(3.8,8.12,PI,.8,.6,.86,1);kutu(4.2,0,7.82,.018,.86,.6,M.ada,1);
-{const g=grup(.3,6.665,PI/2);kutu(-.255,0,-.3,.51,.08,.53,M.koyu,1,false,g);kutu(-.255,.08,-.3,.51,.78,.575,M.koyu,1,false,g);yum(-.2535,.14,.275,.507,.56,.022,M.siyah,.003,g);yum(-.2535,.705,.275,.507,.125,.022,M.siyah,.003,g);yum(-.2,.655,.31,.4,.014,.014,M.celik,.006,g);for(const x of[-.16,.146])kutu(x,.655,.295,.014,.014,.02,M.celik,1,false,g);
- const m=duz('#241812',{roughness:.35});canli(ekle(new T.PlaneGeometry(.38,.3),m,0,.42,.301,g)).castShadow=false}
-mer(0,.86,5.57,.63,.03,2.85);mer(.63,.86,7.79,.83,.03,.63);mer(2.14,.86,7.79,2.08,.03,.63);mer(1.46,.86,7.79,.68,.03,.15);mer(1.46,.86,8.27,.68,.03,.15);
+// mutfak: duz dolap, damarli tas tezgah, gomme evye, ankastre ocak
+dolap(.3,5.99,PI/2,.84,.6,.86,2);dolap(.3,7.355,PI/2,.87,.6,.86,2);dolap(1.02,8.12,PI,.84,.6,.86,1);dolap(1.8,8.12,PI,.72,.6,.86,2,.08,M.ada,.68);dolap(2.78,8.12,PI,1.24,.6,.86,2);kutu(0,0,7.79,.6,.86,.63,M.koyu,1);kutu(4.2,0,7.82,.018,2.59,.6,M.ada,1);
+dolap(.3,6.665,PI/2,.51,.6,.86,1);
+// boy dolabi: iki ankastre firin
+{const g=grup(3.8,8.12,PI),f=(y,h,m)=>yum(-.398,y,.28,.796,h,.02,m,.002,g);kutu(-.4,0,-.3,.8,.08,.53,M.koyu,1,false,g);kutu(-.4,.08,-.3,.8,2.51,.578,M.koyu,1.1,true,g);f(.08,.55,M.ada);f(1.76,.83,M.ada);
+ for(const[y,h]of[[.64,.62],[1.27,.48]]){f(y,h,M.siyah);kutu(-.398,y+h-.13,.3,.796,.012,.004,M.celik,1,false,g);kutu(-.398,y,.3,.796,.03,.004,M.celik,1,false,g);yum(-.34,y+h-.175,.325,.68,.018,.018,M.celik,.007,g);for(const x of[-.3,.284])kutu(x,y+h-.173,.3,.016,.014,.03,M.celik,1,false,g)}}
+mer(0,.86,5.57,.63,.03,2.85);mer(.63,.86,7.79,.83,.03,.63);mer(2.14,.86,7.79,1.26,.03,.63);mer(1.46,.86,7.79,.68,.03,.15);mer(1.46,.86,8.27,.68,.03,.15);
 for(const[x,y,z,w,h,d]of[[1.45,.69,7.93,.7,.012,.35],[1.448,.7,7.93,.012,.16,.35],[2.14,.7,7.93,.012,.16,.35],[1.45,.7,7.928,.7,.16,.012],[1.45,.7,8.27,.7,.16,.012]])kutu(x,y,z,w,h,d,M.celik,1);sil(1.8,.702,8.1,.035,.035,.004,M.koyu);
 sil(1.8,.89,8.38,.024,.024,.012,M.pirinc);sil(1.8,.9,8.38,.012,.012,.28,M.pirinc);{const m=ekle(new T.TorusGeometry(.075,.012,12,28,PI),M.pirinc,1.8,1.18,8.305);m.rotation.y=PI/2}kutu(1.812,.95,8.374,.05,.012,.012,M.pirinc);
 yum(.06,.889,6.4,.5,.007,.53,M.siyah,.003);for(const[x,z,r]of[[.3,6.55,.095],[.42,6.8,.075],[.18,6.8,.075]]){const t=ekle(new T.TorusGeometry(r,.0012,4,48),duz('#6a6d70'),x,.8965,z);t.rotation.x=PI/2}
 donel([[0,0],[.1,0],[.108,.01],[.108,.125],[.112,.13],[.1,.136],[.02,.15],[0,.15]],M.pas,.3,.899,6.55);sil(.3,1.048,6.55,.012,.016,.022,M.koyu);for(const s of[-1,1])yum(.285,1,6.55+s*.12-.015,.03,.012,.03,M.pas,.005);
 donel([[0,0],[.085,0],[.09,.012],[.075,.16],[.062,.2],[.02,.215],[0,.215]],M.krem,.32,.89,7.2);sil(.32,1.103,7.2,.01,.013,.02,M.koyu);{const t=ekle(new T.TorusGeometry(.075,.009,10,24,PI),M.koyu,.32,1.0,7.275);t.rotation.set(0,-PI/2,-PI/2);const e=ekle(new T.ConeGeometry(.018,.07,14),M.krem,.32,1.03,7.11);e.rotation.x=-.9}
-// tezgah arkasi ayni tas, pencere altinda 1,02; ust dolaplar 1,45-2,15
-mer(.012,.89,5.57,.012,.56,.63);mer(.012,.89,6.2,.012,.13,.9);mer(.012,.89,7.1,.012,.56,1.32);mer(.024,.89,8.396,1.076,.56,.012);mer(1.1,.89,8.396,1.4,.13,.012);mer(2.5,.89,8.396,1.72,.56,.012);
-{const u=(z0,w,n)=>{const g=grup(.18,z0+w/2,PI/2);kutu(-w/2,1.45,-.165,w,.7,.31,M.ada,1,false,g);for(let i=0;i<n;i++)yum(-w/2+i*w/n+.0015,1.44,.146,w/n-.003,.71,.02,M.ada,.002,g)};u(5.57,.6,1);u(7.14,1.26,3)}
+// tezgah arkasi ayni tas, pencere altinda 1,02
+mer(.012,.89,5.57,.012,.56,2.85);mer(.024,.89,8.396,1.076,.56,.012);mer(1.1,.89,8.396,1.4,.13,.012);mer(2.5,.89,8.396,.9,.56,.012);
+// ust dolaplar tezgahi bastan sona izler: altta acik gri sira, ustte tavana kadar koyu sira, arada isik
+const mutfakLed=new T.MeshStandardMaterial({color:'#fff1d8',emissive:'#ffd29a',emissiveIntensity:3});
+{const sira=(x,z,r,w,n,y0,y1,d,m)=>{const g=grup(x,z,r);kutu(-w/2,y0,0,w,y1-y0,d-.022,m===M.gri?m:M.koyu,1,false,g);for(let i=0;i<n;i++)yum(-w/2+i*w/n+.002,y0,d-.02,w/n-.004,y1-y0,.02,m,.002,g);return g},isik=(g,w)=>canli(kutu(-w/2+.02,1.436,.2,w-.04,.012,.02,mutfakLed,1,false,g)).castShadow=false;
+ isik(sira(.012,6.98,PI/2,2.82,5,1.45,2.03,.33,M.gri),2.8);sira(.012,6.995,PI/2,2.85,5,2.045,2.59,.4,M.ada);
+ isik(sira(.725,8.408,PI,.75,1,1.45,2.03,.33,M.gri),.7);isik(sira(2.96,8.408,PI,.88,2,1.45,2.03,.33,M.gri),.86);sira(1.9,8.408,PI,3,5,2.045,2.59,.4,M.ada);
+ kutu(0,2.16,4.87,.6,.43,.7,M.koyu,1);yum(.6,2.16,4.872,.02,.43,.696,M.ada,.002)}
 const bz={};{const g=grup(.33,5.22,PI/2),ic=duz('#eef0ea',{roughness:.3});kutu(-.35,1.79,-.31,.7,.36,.6,M.ada,1,false,g);kutu(-.34,.04,-.31,.68,1.72,.05,M.ada,1,false,g);for(const x of[-.34,.3])kutu(x,.04,-.3,.04,1.72,.54,M.ada,1,false,g);kutu(-.34,1.71,-.3,.68,.05,.54,M.ada,1,false,g);kutu(-.34,.04,-.3,.68,.08,.54,M.ada,1,false,g);kutu(-.3,1.16,-.28,.6,.04,.5,ic,1,false,g);kutu(-.3,.12,-.262,.6,1.04,.012,ic,1,false,g);for(const x of[-.302,.29])kutu(x,.12,-.26,.012,1.04,.48,ic,1,false,g);
  for(const y of[.38,.65,.92])kutu(-.29,y,-.25,.58,.012,.44,duz('#cfd8d6',{roughness:.2}),1,false,g);
  for(const[x,y,a,h,c]of[[-.2,.932,.035,.19,'#f3f0e6'],[-.1,.932,.03,.13,'#b4532a'],[.02,.932,.035,.1,'#d9a441'],[.16,.932,.032,.2,'#35523f'],[-.17,.662,.05,.09,'#c98f55'],[0,.662,.045,.12,'#e5dcc4'],[.17,.662,.04,.15,'#7d3b2a'],[.1,.392,.06,.08,'#d9c9a3']])sil(x,y,.02,a,a,h,duz(c,{roughness:.4}),g);
